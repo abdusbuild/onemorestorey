@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f1f1ef);--mute:light-dark(#5d5d5a,#a5a5a0);--line:light-dark(#dcdcd8,#2c2c2a);--band:light-dark(#141414,#1b1b1a);--acc:light-dark(#2643ff,#7f93ff)}
+:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#5d5d5a;--line:#dcdcd8;--band:#141414;--acc:#2643ff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip}
