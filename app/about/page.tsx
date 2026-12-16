@@ -31,7 +31,7 @@ export default function About() {
             <div className="facts">{facts.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
           </div>
           <figure>
-            <Image src="/img/golden-park.jpg" alt="Completed four-storey corner building in Golden Park, Delhi" width={1086} height={1448} priority sizes="(max-width: 860px) 100vw, 600px" />
+            <Image src="/img/projects/golden-park/01.jpg" alt="Completed four-storey corner building in Golden Park, Delhi" width={1086} height={1448} priority sizes="(max-width: 860px) 100vw, 600px" />
             <figcaption>Golden Park, Delhi. Completed.</figcaption>
           </figure>
         </div>

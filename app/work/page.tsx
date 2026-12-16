@@ -11,7 +11,7 @@ export default function Work() {
     <div className="wrap page">
       <header className="phead">
         <h1>Work</h1>
-        <p>Houses, interiors and hospitality spaces across Haryana and Delhi. Projects marked &ldquo;In design&rdquo; are shown with 3D visualisations.</p>
+        <p>Houses, interiors, hospitality and workplaces across Haryana and Delhi. Projects marked &ldquo;In design&rdquo; are shown with 3D visualisations.</p>
       </header>
       <WorkGrid />
     </div>

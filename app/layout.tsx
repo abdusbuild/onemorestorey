@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   title: { default: 'onemorestorey | Architecture and interiors, Sonipat', template: '%s | onemorestorey' },
   description:
     'onemorestorey is an architecture and interior design studio in Sonipat, Haryana, designing houses, interiors and hospitality spaces across Haryana and Delhi NCR.',
-  openGraph: { type: 'website', siteName: 'onemorestorey', images: ['/img/rohtak.jpg'], locale: 'en_IN' },
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: 'onemorestorey', images: ['/img/projects/rohtak-residence/01.jpg'], locale: 'en_IN' },
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

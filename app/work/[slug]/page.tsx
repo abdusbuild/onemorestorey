@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Gallery from '@/components/Gallery'
+import ProjectGallery from '@/components/ProjectGallery'
 import { getProject, projects, statusLabel } from '@/lib/projects'
 
 export function generateStaticParams() {
@@ -30,11 +30,12 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
           {p.city && <div><dt>Location</dt><dd>{p.city}</dd></div>}
           <div><dt>Status</dt><dd>{statusLabel(p)}</dd></div>
           <div><dt>Images</dt><dd>{p.images.length}</dd></div>
+          <div className="wide"><dt>Scope</dt><dd>{p.scope}</dd></div>
         </dl>
       </div>
       <p className="desc">{p.summary}</p>
-      <Gallery images={p.images} name={p.name} />
-      {p.status === 'Design' && <p className="k small">Images are 3D visualisations of the design.</p>}
+      <p className="k small note">{p.status === 'Design' ? 'Images are 3D visualisations of the design. ' : ''}Click any image to enlarge and zoom.</p>
+      <ProjectGallery images={p.images} />
       <div className="next"><div className="k">Next project</div><Link href={`/work/${next.slug}`}>{next.name} &rarr;</Link></div>
     </div>
   )

@@ -4,13 +4,13 @@ import ProjectCard from '@/components/ProjectCard'
 import { getProject } from '@/lib/projects'
 import { services } from '@/lib/services'
 
-const featured = ['rohtak-residence', 'restaurant-and-bar', 'neelakantha', 'golden-park'].map((s) => getProject(s)!)
+const featured = ['ravi-residence', 'restaurant-and-bar', 'rudra-residence', 'sonipat-residence', 'neelakantha', 'golden-park'].map((s) => getProject(s)!)
 
 export default function Home() {
   return (
     <>
       <div className="hero">
-        <Image src="/img/rohtak.jpg" alt="Two-storey residence in Rohtak with a deep cantilevered roof, stone cladding and planted balconies" fill priority sizes="100vw" />
+        <Image src="/img/projects/rohtak-residence/01.jpg" alt="Two-storey residence in Rohtak with a deep cantilevered roof, stone cladding and planted balconies" fill priority sizes="100vw" />
         <div className="wrap">
           <div>
             <h1>Houses, interiors and places to gather, from Sonipat.</h1>

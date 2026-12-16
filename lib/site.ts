@@ -13,7 +13,7 @@ export const site = {
   enquiryRetention: '12 months',
   courts: 'Sonipat, Haryana',
   policyUpdated: '[date of publishing]',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://onemorestorey.com',
 }
 
 export const isPlaceholder = (v: string) => v.startsWith('[')
