@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# onemorestorey website
 
-## Getting Started
+Next.js 16 (App Router, TypeScript). Pages: home, one page per project (`/work/[slug]`), `/privacy`, `/terms`, sitemap and robots.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                   # http://localhost:3000
+npm run build && npm start    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before going live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Studio details:** fill every `[bracketed]` value in `lib/site.ts`. They appear on the contact section, privacy policy and terms, highlighted in blue until replaced.
+2. **Projects:** edit `lib/projects.ts`. Add missing cities (marked `TODO`), and set `status: 'Built'` only for projects that have been built and photographed. Images live in `public/img/`.
+3. **Studio section:** add founder name, year founded and team size in `app/page.tsx` (marked `TODO`).
+4. **Enquiry form:** create a free [Resend](https://resend.com) account, verify your domain, and set `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM`. Without them the form shows a "not working, please call" message and nothing is lost silently.
+5. **Legal:** have a lawyer review `app/privacy/page.tsx` and `app/terms/page.tsx` (written to India's DPDP Act 2023 and DPDP Rules 2025).
+6. **Images:** re-render the Rohtak front without the "# NAME" plate on the gate; it's the hero image.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel is the simplest host for Next.js: push this folder to a GitHub repo, import it in Vercel, add the environment variables above, then connect the domain. Set `NEXT_PUBLIC_SITE_URL` to the final domain.
