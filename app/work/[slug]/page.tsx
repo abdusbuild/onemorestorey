@@ -22,7 +22,7 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
   const next = projects[(i + 1) % projects.length]
   return (
     <div className="wrap page">
-      <Link className="back" href="/#work">&larr; All work</Link>
+      <Link className="back" href="/work">&larr; All work</Link>
       <div className="ptop">
         <h1>{p.name}</h1>
         <dl>

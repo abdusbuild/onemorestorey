@@ -12,9 +12,8 @@ export default function Footer() {
     <footer className="site">
       <div className="wrap">
         <Link className="brand" href="/"><span aria-hidden />onemorestorey</Link>
-        <div>Architecture and interiors, Sonipat, Haryana</div>
-        <nav aria-label="Legal"><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></nav>
-        <div>&copy; <Year /> onemorestorey</div>
+        <nav aria-label="Footer"><Link href="/work">Work</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></nav>
+        <div>&copy; <Year /> onemorestorey, Sonipat, Haryana</div>
       </div>
     </footer>
   )

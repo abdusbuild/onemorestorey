@@ -1,20 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import WorkGrid from '@/components/WorkGrid'
-import EnquiryForm from '@/components/EnquiryForm'
-import { projects, types } from '@/lib/projects'
-import { site } from '@/lib/site'
+import ProjectCard from '@/components/ProjectCard'
+import { getProject } from '@/lib/projects'
+import { services } from '@/lib/services'
 
-const services = [
-  ['Architecture', 'New houses, extensions and added floors, from plot study to working drawings.'],
-  ['Interiors', 'Complete interiors for homes: planning, joinery, lighting, materials and furniture.'],
-  ['Hospitality', 'Restaurants, bars and cafes, designed around how guests move and how staff work.'],
-  ['Visualisation', 'Photoreal 3D views of every project before construction starts, so decisions are made early.'],
-]
+const featured = ['rohtak-residence', 'restaurant-and-bar', 'neelakantha', 'golden-park'].map((s) => getProject(s)!)
 
 export default function Home() {
-  const cities = new Set(projects.map((p) => p.city.split(',')[0]).filter(Boolean))
-  const facts = [[projects.length, 'projects shown'], [cities.size, 'cities'], [types.length, 'disciplines']] as const
   return (
     <>
       <div className="hero">
@@ -22,7 +14,7 @@ export default function Home() {
         <div className="wrap">
           <div>
             <h1>Houses, interiors and places to gather, from Sonipat.</h1>
-            <div className="btns"><Link className="btn fill" href="#work">See the work</Link><Link className="btn" href="#contact">Start a project</Link></div>
+            <div className="btns"><Link className="btn fill" href="/work">See the work</Link><Link className="btn" href="/contact">Start a project</Link></div>
           </div>
           <div>
             <p>onemorestorey is an architecture and interior design studio working across Haryana and Delhi NCR. We design whole buildings and the rooms inside them, and we draw every one of them before it is built.</p>
@@ -31,46 +23,29 @@ export default function Home() {
         </div>
       </div>
 
-      <section id="work"><div className="wrap"><WorkGrid /></div></section>
+      <section>
+        <div className="wrap">
+          <div className="head"><h2>Selected work</h2><Link className="more" href="/work">All projects &rarr;</Link></div>
+          <div className="grid">{featured.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+        </div>
+      </section>
 
-      <section className="band" id="practice">
+      <section className="band">
         <div className="wrap grid">
           <div className="intro">
-            <h2>What we do</h2>
-            <p>One studio for the shell and the interior, so the facade, the plan and the joinery are drawn by the same hands. Every project is modelled and visualised before construction, so clients see the building they are paying for.</p>
+            <h2>One studio, shell to interior</h2>
+            <p>The facade, the plan and the joinery are drawn by the same hands, and every project is visualised before construction.</p>
+            <Link className="btn" href="/about">About the studio</Link>
           </div>
           <ul>{services.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
         </div>
       </section>
 
-      <section className="studio" id="studio">
-        <div className="wrap grid">
-          <figure>
-            <Image src="/img/golden-park.jpg" alt="Completed four-storey corner building in Golden Park, Delhi" width={1086} height={1448} sizes="(max-width: 860px) 100vw, 600px" />
-            <figcaption>Golden Park, Delhi. Completed.</figcaption>
-          </figure>
-          <div className="txt">
-            <h2>The studio</h2>
-            <p>onemorestorey is based in Sonipat, Haryana. The name is the brief we hear most often: a family that needs one more storey, one more room, one more reason to stay. We take on private homes, residential interiors and hospitality fit-outs, and we stay with a project from the first sketch to the site.</p>
-            {/* TODO: founder name, year founded, team size, one line on site supervision */}
-            <div className="facts">{facts.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>)}</div>
-          </div>
-        </div>
-      </section>
-
-      <section className="contact" id="contact">
-        <div className="wrap grid">
-          <div className="l">
-            <h2>Start a project</h2>
-            <p>Tell us what you are building, where, and roughly when. We reply within two working days.</p>
-            <dl>
-              <dt>Studio</dt><dd>{site.city}</dd>
-              <dt>Email</dt><dd>{site.email}</dd>
-              <dt>Phone and WhatsApp</dt><dd>{site.phone}</dd>
-              <dt>Instagram</dt><dd>{site.instagram}</dd>
-            </dl>
-          </div>
-          <EnquiryForm />
+      <section className="cta">
+        <div className="wrap">
+          <h2>Planning a house, a floor or an interior?</h2>
+          <p>Tell us about the plot and the timeline. We reply within two working days.</p>
+          <Link className="btn acc" href="/contact">Start a project</Link>
         </div>
       </section>
     </>

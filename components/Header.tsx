@@ -3,8 +3,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+const links = [['/work', 'Work'], ['/about', 'About'], ['/contact', 'Contact']] as const
+
 export default function Header() {
-  const home = usePathname() === '/'
+  const path = usePathname()
+  const home = path === '/'
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     if (!home) return
@@ -19,10 +22,9 @@ export default function Header() {
       <div className="wrap">
         <Link className="brand" href="/" aria-label="onemorestorey home"><span aria-hidden />onemorestorey</Link>
         <nav aria-label="Main">
-          <Link href="/#work">Work</Link>
-          <Link className="hide" href="/#practice">Practice</Link>
-          <Link className="hide" href="/#studio">Studio</Link>
-          <Link href="/#contact">Contact</Link>
+          {links.map(([href, label]) => (
+            <Link key={href} href={href} aria-current={path === href || path.startsWith(href + '/') ? 'page' : undefined}>{label}</Link>
+          ))}
         </nav>
       </div>
     </header>

@@ -1,6 +1,6 @@
 # onemorestorey website
 
-Next.js 16 (App Router, TypeScript). Pages: home, one page per project (`/work/[slug]`), `/privacy`, `/terms`, sitemap and robots.
+Next.js 16 (App Router, TypeScript). Pages: home `/`, `/work` with a filter, one page per project (`/work/[slug]`), `/about`, `/contact` with the enquiry form, `/privacy`, `/terms`, plus sitemap and robots.
 
 ## Run it
 
@@ -15,7 +15,7 @@ npm run build && npm start    # production build
 
 1. **Studio details:** fill every `[bracketed]` value in `lib/site.ts`. They appear on the contact section, privacy policy and terms, highlighted in blue until replaced.
 2. **Projects:** edit `lib/projects.ts`. Add missing cities (marked `TODO`), and set `status: 'Built'` only for projects that have been built and photographed. Images live in `public/img/`.
-3. **Studio section:** add founder name, year founded and team size in `app/page.tsx` (marked `TODO`).
+3. **Studio section:** add founder name, year founded and team size in `app/about/page.tsx` (marked `TODO`).
 4. **Enquiry form:** create a free [Resend](https://resend.com) account, verify your domain, and set `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM`. Without them the form shows a "not working, please call" message and nothing is lost silently.
 5. **Legal:** have a lawyer review `app/privacy/page.tsx` and `app/terms/page.tsx` (written to India's DPDP Act 2023 and DPDP Rules 2025).
 6. **Images:** re-render the Rohtak front without the "# NAME" plate on the gate; it's the hero image.
