@@ -128,7 +128,59 @@
     "h": 1800,
     "alt": "Dressing passage"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "A screen instead of a wall",
+    "text": "The ground floor is one open volume, divided by a full-height timber jali rather than walls. The screen separates living from dining while keeping light, sightlines and conversation moving between them, and its staggered pattern changes as you walk past it.",
+    "images": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "title": "Living and the puja room",
+    "text": "The TV wall is built as a single walnut-toned joinery piece with backlit display niches. Beside it, the puja room is set inside a carved timber frame, giving the family shrine a threshold of its own at the heart of the house.",
+    "images": [
+     3,
+     5,
+     6
+    ]
+   },
+   {
+    "title": "Double-height dining and kitchen",
+    "text": "Dining sits under a double-height void beside a floating staircase with glass balustrades. The kitchen opens straight onto it: white lacquered cabinets, a stone-topped island and warm leather dining chairs keep the space light and practical.",
+    "images": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "title": "The master suite",
+    "text": "In the master bedroom a textured stone wall rises behind the bed, framed by fluted panels and cove lighting. The suite continues into a glass-fronted walk-in wardrobe and a dressing passage finished in the same restrained palette.",
+    "images": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "restaurant-and-bar",
@@ -199,7 +251,43 @@
     "h": 1350,
     "alt": "Reception console framed in travertine"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "The bar",
+    "text": "The bar is the centrepiece: a curved counter clad in fluted timber, topped with dark stone, under a ceiling of timber arches. A backlit bottle wall and open shelving give it depth at night.",
+    "images": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "title": "The dining hall",
+    "text": "The dining hall is calmer. Pale stone floors, linen drapes and woven rattan pendants set a soft backdrop for timber-framed chairs, with a run of timber columns and beams giving the long room a rhythm.",
+    "images": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "title": "Arrival",
+    "text": "Guests arrive at a sculpted stone reception desk against a fluted wall, with a travertine-framed console and window behind. The palette of stone, timber and soft light is set from the first step inside.",
+    "images": [
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "neelakantha",
@@ -294,7 +382,47 @@
     "h": 1350,
     "alt": "Second bedroom TV wall"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "Living",
+    "text": "A double-height living room anchors the home. Tall fluted wall panels and a slatted timber ceiling carry the eye upward, while low upholstered seating keeps the room comfortable at human scale.",
+    "images": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "title": "Kitchen",
+    "text": "The kitchen is built around a timber island with a breakfast counter, set against sage-green tiles and warm wood cabinetry. It opens to the dining area so cooking and family life share one space.",
+    "images": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "title": "Bedrooms",
+    "text": "Each bedroom has a single feature wall: carved fluted panels behind the bed in one, a clean wardrobe wall in another. Soft lighting, pendant lamps and built-in seating complete them.",
+    "images": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "saurabh-residence",
@@ -377,7 +505,45 @@
     "h": 1350,
     "alt": "Front bedroom TV wall"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "Lobby and drawing rooms",
+    "text": "The lobby lounge sets the tone: layered neutral panels, cove lighting and a timber-clad staircase that opens onto the dining area. The drawing rooms follow with soft textured finishes and sculptural lighting.",
+    "images": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "title": "Dining and kitchen",
+    "text": "A sculpted ceiling and cluster of globe pendants define the dining room. In the kitchen, a warm clay-toned splashback and matt black sink keep the working wall quiet and tactile.",
+    "images": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "title": "Bedrooms",
+    "text": "Every bedroom has its own character: botanical wallpaper in the master bedroom, an art wall in another, and classical moulded panelling with brass sconces in the front bedroom.",
+    "images": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "sonipat-residence",
@@ -454,7 +620,38 @@
     "h": 987,
     "alt": "Bedroom TV wall and entrance"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "The facade",
+    "text": "A three-storey house with a classical white facade. Tall pilasters frame the front, planted terraces soften each floor, and the ground floor is given over to a covered car porch.",
+    "images": [
+     1
+    ]
+   },
+   {
+    "title": "Inside",
+    "text": "The interiors carry the same calm: pale stone floors, panelled walls and a warm grey palette. Bedrooms pair fabric and timber headboard walls with built-in study corners and media units.",
+    "images": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "rudra-residence",
@@ -501,7 +698,33 @@
     "h": 1350,
     "alt": "Family lounge towards the entrance"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "The double-height lounge",
+    "text": "The lounge rises two storeys under a carved timber ceiling. A cascade of glass pendants drops past the upper gallery, tying the two levels together.",
+    "images": [
+     1,
+     2
+    ]
+   },
+   {
+    "title": "Living rooms",
+    "text": "Below, the living rooms work in white and walnut, with sculptural seating, backlit shelving and a floating glass staircase.",
+    "images": [
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "vijay-residence",
@@ -548,7 +771,27 @@
     "h": 1350,
     "alt": "Second bedroom study and TV wall"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "Bedrooms",
+    "text": "Bedroom interiors built around light and storage. Arched backlit panels frame the bed in the main bedroom, tall fluted wardrobes and a glass wardrobe line the walls, and the second bedroom adds a built-in study desk beside the media wall.",
+    "images": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "kanthraj-residence",
@@ -595,7 +838,27 @@
     "h": 1350,
     "alt": "Second bedroom TV wall"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "Bedrooms",
+    "text": "Calm bedrooms in cream panelling and walnut. Full-height wardrobes, slim pendant lights and low upholstered beds keep each room simple, with storage and media walls built in.",
+    "images": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "yuvraj-residence",
@@ -618,7 +881,23 @@
     "h": 1149,
     "alt": "Games room with bar counter"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "Entertainment suite",
+    "text": "A home theatre with a starlit acoustic wall and deep lounge seating, and a games room with a pool table, bar counter and dark panelled walls.",
+    "images": [
+     1,
+     2
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "studio-office",
@@ -647,7 +926,24 @@
     "h": 1800,
     "alt": "Lounge with arched opening"
    }
-  ]
+  ],
+  "sections": [
+   {
+    "title": "Our studio",
+    "text": "Curved plaster walls and arched openings turn a small office into a calm, gallery-like reception. Soft seating, stone tones and framed art greet clients as they arrive.",
+    "images": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "rohtak-residence",
@@ -664,7 +960,14 @@
     "h": 1086,
     "alt": "Street elevation"
    }
-  ]
+  ],
+  "sections": [],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "samalkha-residence",
@@ -681,7 +984,14 @@
     "h": 1800,
     "alt": "Street elevation"
    }
-  ]
+  ],
+  "sections": [],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "urban-residence",
@@ -698,7 +1008,14 @@
     "h": 1800,
     "alt": "Street elevation"
    }
-  ]
+  ],
+  "sections": [],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  },
  {
   "slug": "golden-park",
@@ -715,6 +1032,13 @@
     "h": 1448,
     "alt": "Corner view from the street"
    }
-  ]
+  ],
+  "sections": [],
+  "facts": {
+   "client": "",
+   "area": "",
+   "year": "",
+   "team": ""
+  }
  }
 ]

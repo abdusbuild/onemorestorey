@@ -169,6 +169,16 @@ footer.site nav a{padding:12px 0}
 @media(hover:none){.pimg .cap{opacity:1}}
 @media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}.pimg.lead img{aspect-ratio:3/2}}
 
+/* project story */
+.ptop{align-items:start}
+.ptop .desc{margin:16px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:46ch}
+.ptop h1{margin-top:6px}
+.story{padding:0;margin:56px 0 0}
+.stext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:24px;padding-top:24px;border-top:1px solid var(--line)}
+.stext h2{font-size:clamp(24px,2.6vw,32px)}
+.stext p{margin:0;font-size:17px;max-width:62ch}
+@media(max-width:860px){.stext{grid-template-columns:1fr;gap:10px}}
+
 /* legal */
 .legal{max-width:calc(72ch + 80px);padding-bottom:80px}
 .legal h1{font-size:clamp(32px,4.4vw,48px);margin:24px 0 8px}

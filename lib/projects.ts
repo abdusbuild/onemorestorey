@@ -12,6 +12,10 @@ export type Project = {
   scope: string
   summary: string
   images: Img[]
+  // Write-up shown on the project page, each section followed by its images (1-based numbers).
+  sections: { title: string; text: string; images: number[] }[]
+  // Leave a value '' until known: the page shows it as a highlighted placeholder.
+  facts: { client: string; area: string; year: string; team: string }
 }
 
 // Project data lives in projects.json: edit names, cities, text and captions there.
