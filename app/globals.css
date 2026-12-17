@@ -17,7 +17,7 @@ header.site.over{position:fixed;inset:0 0 auto}
 header.site.over:not(.solid){background:transparent;color:#fff;border-color:transparent}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px}
-.brand span{width:30px;height:34px;background:currentColor;-webkit-mask:url(/img/mark.png) center/contain no-repeat;mask:url(/img/mark.png) center/contain no-repeat}
+.brand span{width:32px;height:32px;background:currentColor;-webkit-mask:url(/img/mark.png) center/contain no-repeat;mask:url(/img/mark.png) center/contain no-repeat}
 header.site nav{display:flex;gap:clamp(14px,3vw,32px)}
 header.site nav a{text-decoration:none;font-weight:500;padding:12px 0}
 header.site nav a:hover{color:var(--acc)}
@@ -99,6 +99,9 @@ textarea{min-height:120px;resize:vertical}
 footer.site{background:var(--band);color:#c9c9c4;padding:40px 0;font-size:14px}
 footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer.site .brand{color:#fff}
+footer.site address{font-style:normal}
+.map{font-size:15px;color:var(--acc);text-decoration:none}
+.map:hover{text-decoration:underline}
 footer.site nav{display:flex;gap:4px 20px;flex-wrap:wrap}
 footer.site nav a{padding:12px 0}
 
