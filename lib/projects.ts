@@ -14,7 +14,7 @@ export type Project = {
   images: Img[]
   // Write-up shown on the project page, each section followed by its images (1-based numbers).
   sections: { title: string; text: string; images: number[] }[]
-  // Leave a value '' until known: the page shows it as a highlighted placeholder.
+  // Optional: leave a value '' and that row is simply hidden on the page.
   facts: { client: string; area: string; year: string; team: string }
 }
 

@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import ProjectGallery from '@/components/ProjectGallery'
 import { getProject, projects, statusLabel } from '@/lib/projects'
 
-const Fact = ({ v }: { v: string }) => (v ? <>{v}</> : <span className="fill">[to add]</span>)
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }))
@@ -32,12 +31,16 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
           <p className="desc">{p.summary}</p>
         </div>
         <dl>
-          <div><dt>Location</dt><dd><Fact v={p.city} /></dd></div>
-          <div><dt>Status</dt><dd>{statusLabel(p)}</dd></div>
-          <div><dt>Client</dt><dd><Fact v={p.facts.client} /></dd></div>
-          <div><dt>Area</dt><dd><Fact v={p.facts.area} /></dd></div>
-          <div><dt>Year</dt><dd><Fact v={p.facts.year} /></dd></div>
-          <div><dt>Team</dt><dd><Fact v={p.facts.team} /></dd></div>
+          {([
+            ['Location', p.city],
+            ['Status', statusLabel(p)],
+            ['Client', p.facts.client],
+            ['Area', p.facts.area],
+            ['Year', p.facts.year],
+            ['Team', p.facts.team],
+          ] as const)
+            .filter(([, v]) => v)
+            .map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           <div className="wide"><dt>Scope</dt><dd>{p.scope}</dd></div>
         </dl>
       </div>
