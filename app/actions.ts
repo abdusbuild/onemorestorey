@@ -1,4 +1,5 @@
 'use server'
+import { site } from '@/lib/site'
 
 export type EnquiryState = {
   ok: boolean
@@ -23,7 +24,7 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   if (form.get('consent') !== 'yes') return { ok: false, message: 'Please tick the consent box so we can reply to you.', values }
 
   const key = process.env.RESEND_API_KEY
-  const to = process.env.ENQUIRY_TO
+  const to = process.env.ENQUIRY_TO || site.email
   const from = process.env.ENQUIRY_FROM
   if (!key || !to || !from) {
     console.error('Enquiry form is not configured: set RESEND_API_KEY, ENQUIRY_TO and ENQUIRY_FROM.')

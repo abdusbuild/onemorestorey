@@ -17,7 +17,7 @@ export default function Contact() {
           <p>Tell us what you are building, where, and roughly when. We reply within two working days.</p>
           <dl>
             <dt>Studio</dt><dd>{site.address}<br />{site.city}<br /><a className="map" href={site.mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a></dd>
-            <dt>Email</dt><dd><F v={site.email} /></dd>
+            <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
             <dt>Phone and WhatsApp</dt><dd><F v={site.phone} /></dd>
             <dt>Instagram</dt><dd><F v={site.instagram} /></dd>
           </dl>

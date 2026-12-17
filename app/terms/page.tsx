@@ -37,7 +37,7 @@ export default function Terms() {
       <p>These terms are governed by the laws of India. Courts at {site.courts} have exclusive jurisdiction over any dispute about the site.</p>
 
       <h2>Contact</h2>
-      <p><F v={site.email} />, <F v={site.phone} />, <F v={site.address} />, {site.city}.</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a>, <F v={site.phone} />, <F v={site.address} />, {site.city}.</p>
     </article>
   )
 }

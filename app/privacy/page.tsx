@@ -27,7 +27,7 @@ export default function Privacy() {
       <p>We use your enquiry details only to respond to that enquiry. We will not add you to a mailing list or send you marketing unless you separately ask us to.</p>
 
       <h2>Your consent</h2>
-      <p>We use your details only after you tick the consent box on the enquiry form. You can withdraw that consent at any time by writing to <F v={site.email} /> or messaging <F v={site.phone} />. Withdrawing is as easy as giving consent. Once you withdraw, we stop using your details and delete them, unless the law requires us to keep them. Anything we did with your details before you withdrew remains lawful.</p>
+      <p>We use your details only after you tick the consent box on the enquiry form. You can withdraw that consent at any time by writing to <a href={`mailto:${site.email}`}>{site.email}</a> or messaging <F v={site.phone} />. Withdrawing is as easy as giving consent. Once you withdraw, we stop using your details and delete them, unless the law requires us to keep them. Anything we did with your details before you withdrew remains lawful.</p>
       <p>If you become a client, we also keep the information needed to deliver the project, such as site details, drawings and invoices, under our contract with you and as tax and building records require.</p>
 
       <h2>Who we share it with</h2>
@@ -65,7 +65,7 @@ export default function Privacy() {
       <p>This site sets no cookies and loads no third-party trackers or fonts. Like any website, our hosting provider keeps short-lived server logs, including IP addresses, to keep the site secure and working.</p>
 
       <h2>Questions and complaints</h2>
-      <p>Contact for privacy questions: <F v={site.privacyContact} />, onemorestorey, <F v={site.address} />. Email: <F v={site.email} />. Phone: <F v={site.phone} />.</p>
+      <p>Contact for privacy questions: <F v={site.privacyContact} />, onemorestorey, <F v={site.address} />. Email: <a href={`mailto:${site.email}`}>{site.email}</a>. Phone: <F v={site.phone} />.</p>
       <p>If we don&apos;t resolve your complaint, you can complain to the Data Protection Board of India through its online portal.</p>
 
       <h2>Changes</h2>

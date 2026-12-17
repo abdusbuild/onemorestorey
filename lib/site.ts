@@ -6,7 +6,7 @@ export const site = {
   address: 'SCO No. 70, First Floor, Rishika Galleria',
   city: 'Sonipat 131001, Haryana',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rishika+Galleria+Sonipat+Haryana',
-  email: '[studio email]',
+  email: 'business@onemorestorey.com',
   phone: '[phone / WhatsApp number]',
   instagram: '[Instagram handle]',
   privacyContact: '[name of the person responsible for privacy]',
