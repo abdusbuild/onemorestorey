@@ -26,7 +26,7 @@ export default function Home() {
       <section>
         <div className="wrap">
           <div className="head"><h2>Selected work</h2><Link className="more" href="/work">All projects &rarr;</Link></div>
-          <div className="grid">{featured.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+          <div className="grid works">{featured.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
         </div>
       </section>
 

@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="site">
       <div className="wrap">
         <Link className="brand" href="/"><span aria-hidden />onemorestorey</Link>
-        <nav aria-label="Footer"><Link href="/work">Work</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></nav>
+        <nav aria-label="Footer"><Link href="/work">Work</Link><Link href="/journal">Journal</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></nav>
         <address>{site.address}, {site.city}</address>
         <div>&copy; <Year /> onemorestorey</div>
       </div>

@@ -32,7 +32,7 @@ function Grid({ images, idx, open }: { images: Img[]; idx: number[]; open: (k: n
               width={m.w}
               height={m.h}
               priority={k === 0}
-              sizes={j === 0 ? '(max-width: 1240px) 100vw, 1160px' : '(max-width: 860px) 100vw, 580px'}
+              sizes={j === 0 ? '100vw' : '(max-width: 860px) 100vw, 50vw'}
             />
             <span className="cap">{m.alt}</span>
           </button>

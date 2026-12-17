@@ -1,0 +1,30 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { formatDate, toSlug, type Article } from '@/lib/journal'
+
+export function Meta({ a, link = true }: { a: Article; link?: boolean }) {
+  return (
+    <p className="jmeta">
+      {link ? <Link href={`/journal/category/${toSlug(a.category)}`}>{a.category}</Link> : <span>{a.category}</span>}
+      <time dateTime={a.publishedAt}>{formatDate(a.publishedAt)}</time>
+      <span>{a.readingTime} min read</span>
+    </p>
+  )
+}
+
+export default function ArticleCard({ a, big = false, headingLevel = 3 }: { a: Article; big?: boolean; headingLevel?: 2 | 3 }) {
+  const H = headingLevel === 2 ? 'h2' : 'h3'
+  return (
+    <article className={big ? 'jcard jfeat' : 'jcard'}>
+      <Link className="ph" href={`/journal/${a.slug}`} tabIndex={-1} aria-hidden>
+        <Image src={a.coverImage} alt="" fill sizes={big ? '(max-width: 860px) 100vw, 60vw' : '(max-width: 860px) 100vw, 33vw'} priority={big} />
+      </Link>
+      <div className="jbody">
+        <Meta a={a} />
+        <H><Link href={`/journal/${a.slug}`}>{a.title}</Link></H>
+        <p className="ex">{a.excerpt}</p>
+        <Link className="more" href={`/journal/${a.slug}`} aria-label={`Read article: ${a.title}`}>Read article</Link>
+      </div>
+    </article>
+  )
+}

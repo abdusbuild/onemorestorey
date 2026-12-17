@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-const links = [['/work', 'Work'], ['/about', 'About'], ['/contact', 'Contact']] as const
+const links = [['/work', 'Work'], ['/journal', 'Journal'], ['/about', 'About'], ['/contact', 'Contact']] as const
 
 export default function Header() {
   const path = usePathname()
