@@ -31,7 +31,7 @@ export default function EnquiryForm() {
         <span>I agree that onemorestorey may use these details to reply to my enquiry, as set out in the <Link href="/privacy">privacy policy</Link>. I can withdraw this at any time.</span>
       </label>
       <div><button className="btn acc" type="submit" disabled={pending}>{pending ? 'Sending...' : 'Send enquiry'}</button></div>
-      {state.message && <p className="sent" role="status">{state.message}</p>}
+      {state.message && <p className="sent" role="alert">{state.message}</p>}
     </form>
   )
 }
