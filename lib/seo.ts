@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Metadata } from 'next'
-import type { Project } from '@/lib/projects'
+import type { Article } from '@/lib/journal'
+import { projects, type Project } from '@/lib/projects'
 import { site } from '@/lib/site'
 
 // Search and social settings shared by every page. Studio contact details live in lib/site.ts.
@@ -58,7 +59,8 @@ type PageMeta = {
 export function pageMeta({ title, description, path: p, image = seo.defaultImage, imageAlt, noindex, type = 'website', article }: PageMeta): Metadata {
   const shareTitle = ogTitle(title)
   const shareDescription = clip(description, OG_DESC_MAX)
-  const alt = imageAlt ?? (image === seo.defaultImage ? seo.defaultImageAlt : (title ?? site.name))
+  // The fallback image always gets its own alt, even on a page that passed one for its own cover.
+  const alt = image === seo.defaultImage ? seo.defaultImageAlt : (imageAlt ?? title ?? site.name)
   const images = [{ url: image, ...OG, alt }]
   return {
     ...(title ? { title } : {}),
@@ -127,4 +129,24 @@ export function clip(text: string, max: number) {
   const sentence = cut.lastIndexOf('. ')
   if (sentence > max * 0.5) return cut.slice(0, sentence + 1)
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…'
+}
+
+const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
+
+/** Share-image alt for a project: "Rohtak Residence: street elevation render" (or "photo" for photographs). */
+export function projectShareAlt(p: Project) {
+  return `${p.name}: ${lcFirst(p.images[0].alt)} ${p.visual === 'photo' ? 'photo' : 'render'}`
+}
+
+/**
+ * Share-image alt for an article: its title plus the cover's alt. If the cover alt doesn't say
+ * whether it is a render or a photo, that is taken from the project the image belongs to.
+ */
+export function articleShareAlt(a: Article) {
+  let alt = `${a.title}. Cover: ${a.coverAlt}`
+  if (!/\b(render|photo)/i.test(a.coverAlt)) {
+    const owner = projects.find((p) => p.images.some((m) => m.src === a.coverImage))
+    if (owner) alt += ` (${owner.visual === 'photo' ? 'photo' : 'render'})`
+  }
+  return alt
 }

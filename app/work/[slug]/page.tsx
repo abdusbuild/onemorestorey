@@ -6,7 +6,7 @@ import ProjectCard from '@/components/ProjectCard'
 import ProjectCover from '@/components/ProjectCover'
 import ProjectGallery from '@/components/ProjectGallery'
 import { getProject, projects, statusLabel } from '@/lib/projects'
-import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta, projectDescription, projectTitle } from '@/lib/seo'
+import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta, projectDescription, projectShareAlt, projectTitle } from '@/lib/seo'
 
 
 export function generateStaticParams() {
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
     description: projectDescription(p),
     path: `/work/${p.slug}`,
     image: ogImage('work', p.slug),
-    imageAlt: p.images[0].alt,
+    imageAlt: projectShareAlt(p),
   })
 }
 
