@@ -358,35 +358,6 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 .hero h1{font-weight:800}
 h3,.card h2,.card h3,.jcard h2,.jcard h3{font-weight:600}
 
-/* home: project index */
-.home-index{padding-top:clamp(48px,7vw,96px)}
-.home-index .head{align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-bottom:clamp(20px,2.4vw,32px)}
-.home-index .count{font-size:.32em;font-weight:500;color:var(--mute);vertical-align:super;margin-left:.15em;letter-spacing:0}
-.home-index .key{margin:0;font-size:14px}
-.home-index .key b{font-weight:600;color:var(--ink)}
-.pindex{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
-.pindex ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.pindex li{border-bottom:1px solid var(--line)}
-.pindex a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"no nm st" "no ty st";gap:2px 16px;align-items:baseline;padding:14px 0;text-decoration:none}
-.pindex .no{grid-area:no;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:.35em}
-.pindex .nm{grid-area:nm;font-size:clamp(19px,1.8vw,24px);font-weight:600;line-height:1.2}
-.pindex .ty{grid-area:ty;font-size:14px;color:var(--mute)}
-.pindex .st{grid-area:st;align-self:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);padding:2px 7px}
-.pindex .st abbr{text-decoration:none}
-.pindex .th{display:none}
-.pindex a:hover .nm,.pindex a[data-on] .nm{color:var(--acc)}
-.pv{position:sticky;top:88px;aspect-ratio:4/5;background:var(--line);overflow:hidden}
-.pv img{object-fit:cover;opacity:0;transition:opacity .35s}
-.pv img.on{opacity:1}
-@media(max-width:860px){
- .pindex{grid-template-columns:1fr}
- .pv{display:none}
- .pindex a{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"th nm st" "th ty st";align-items:center}
- .pindex .no{display:none}
- .pindex .th{display:block;grid-area:th;width:72px;height:54px;overflow:hidden;background:var(--line)}
- .pindex .th img{width:100%;height:100%;object-fit:cover}
- .pindex a[data-on] .nm{color:inherit}
-}
 /* home: white sections that follow each other share one gap, not two */
 .home-journal,.home-journal+.cta{padding-top:0}
 /* sideways scrolling row (home journal) */
@@ -543,19 +514,6 @@ footer.site address span{overflow-wrap:anywhere}
 }
 /* touch screens: no hover, so no sticky zoom on tapped images */
 @media(hover:none){.pimg:hover img{transform:none}}
-/* home project index on iPad: the big hover preview does nothing without a mouse (a tap
-   just opens the project), so touch screens get two columns with a picture on every row */
-@media(hover:none) and (min-width:861px){
- .pindex{grid-template-columns:1fr}
- .pv{display:none}
- .pindex ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);border-top:0}
- .pindex li:nth-child(-n+2){border-top:1px solid var(--ink)}
- .pindex a{grid-template-columns:112px minmax(0,1fr) auto;grid-template-areas:"th nm st" "th ty st";align-items:center;column-gap:18px}
- .pindex .no{display:none}
- .pindex .th{display:block;grid-area:th;width:112px;height:84px;overflow:hidden;background:var(--line)}
- .pindex .th img{width:100%;height:100%;object-fit:cover}
- .pindex a[data-on] .nm{color:inherit}
-}
 /* iOS draws its own rounded grey select; match the underlined inputs on the contact page */
 .contact .enq select{-webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23141414' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right 4px center/12px 8px no-repeat;color:var(--ink)}
 @media(orientation:landscape) and (max-height:500px){.wafloat span{display:none}.wafloat{padding:0;width:48px;justify-content:center}}
