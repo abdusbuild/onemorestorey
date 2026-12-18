@@ -7,6 +7,9 @@
     "prebuild": "node scripts/og-check.mjs",
     "build": "next build",
     "og": "node scripts/og.mjs",
+    "check:seo": "node scripts/checks/seo.mjs",
+    "check:og": "node scripts/checks/og.mjs",
+    "check:lightbox": "node scripts/checks/lightbox.mjs",
     "start": "next start",
     "lint": "eslint"
   },
