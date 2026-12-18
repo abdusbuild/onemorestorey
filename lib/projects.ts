@@ -7,8 +7,10 @@ export type Project = {
   name: string
   city: string // '' when not known yet
   type: 'Architecture' | 'Interiors' | 'Hospitality' | 'Workplace'
-  // 'Built' = photographed after construction. 'Design' = shown with 3D visualisations.
-  status: 'Built' | 'Design'
+  // Leave '' unless the studio confirms it. 'Completed' shows a small label on the card and the page.
+  status: '' | 'Completed'
+  // What the images are: 'render' = 3D visualisations, 'photo' = photographs.
+  visual: 'render' | 'photo'
   scope: string
   summary: string
   images: Img[]
@@ -23,5 +25,5 @@ export type Project = {
 export const projects = data as Project[]
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)
-export const statusLabel = (p: Project) => (p.status === 'Built' ? 'Completed' : 'In design')
+export const statusLabel = (p: Project) => p.status
 export const types = [...new Set(projects.map((p) => p.type))]
