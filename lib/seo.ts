@@ -135,9 +135,13 @@ export function clip(text: string, max: number) {
 
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 
-/** Share-image alt for a project: "Rohtak Residence: street elevation render" (or "photo" for photographs). */
+/**
+ * Share-image alt for a project: "Rohtak Residence: street elevation render", or for photographs
+ * "Golden Park: photo of the corner view from the street".
+ */
 export function projectShareAlt(p: Project) {
-  return `${p.name}: ${lcFirst(p.images[0].alt)} ${p.visual === 'photo' ? 'photo' : 'render'}`
+  const alt = lcFirst(p.images[0].alt)
+  return p.visual === 'photo' ? `${p.name}: photo of the ${alt}` : `${p.name}: ${alt} render`
 }
 
 /**
