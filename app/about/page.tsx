@@ -29,7 +29,7 @@ export default function About() {
         </header>
         <div className="grid apics">
           <figure className="a1">
-            <Image src="/img/projects/studio-office/03.jpg" alt="The onemorestorey office: a curved plaster wall with an arched glass opening beside a curved sofa" width={1800} height={1800} priority sizes="(max-width: 860px) 100vw, 58vw" />
+            <Image src="/img/projects/studio-office/03.jpg" alt="The onemorestorey office: a curved plaster wall with an arched glass opening beside a curved sofa" width={1800} height={1800} preload fetchPriority="high" sizes="(max-width: 860px) 100vw, 58vw" />
           </figure>
           <figure className="a2">
             <Image src="/img/projects/studio-office/01.jpg" alt="Reception seating by a long window with horizontal blinds" width={1320} height={1320} sizes="(max-width: 860px) 100vw, 34vw" />

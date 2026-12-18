@@ -12,7 +12,7 @@ export default function ProjectCover({ img }: { img: Img }) {
       onClick={() => window.dispatchEvent(new CustomEvent('oms:open-image', { detail: 0 }))}
       aria-label={`Open image 1: ${img.alt}`}
     >
-      <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="100vw" />
+      <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="100vw" loading="eager" fetchPriority="high" />
     </button>
   )
 }

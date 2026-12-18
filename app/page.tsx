@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <>
       <div className="hero">
-        <Image src="/img/projects/rohtak-residence/01.jpg" alt="Two-storey residence in Rohtak with a deep cantilevered roof, stone cladding and planted balconies" fill priority sizes="100vw" />
+        <Image src="/img/projects/rohtak-residence/01.jpg" alt="Two-storey residence in Rohtak with a deep cantilevered roof, stone cladding and planted balconies" fill preload fetchPriority="high" sizes="100vw" />
         <div className="wrap">
           <div>
             <h1>Architecture and interiors across Delhi NCR.</h1>

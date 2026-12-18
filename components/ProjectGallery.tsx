@@ -1,17 +1,11 @@
 'use client'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import Lightbox from 'yet-another-react-lightbox'
-import Captions from 'yet-another-react-lightbox/plugins/captions'
-import Counter from 'yet-another-react-lightbox/plugins/counter'
-import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen'
-import Thumbnails from 'yet-another-react-lightbox/plugins/thumbnails'
-import Zoom from 'yet-another-react-lightbox/plugins/zoom'
-import 'yet-another-react-lightbox/styles.css'
-import 'yet-another-react-lightbox/plugins/captions.css'
-import 'yet-another-react-lightbox/plugins/counter.css'
-import 'yet-another-react-lightbox/plugins/thumbnails.css'
+import dynamic from 'next/dynamic'
 import type { Img, Project } from '@/lib/projects'
+
+// The lightbox library is only fetched the first time an image is opened.
+const ProjectLightbox = dynamic(() => import('@/components/ProjectLightbox'), { ssr: false })
 
 // Editorial layout. Each slot is a place on a 12-column grid: [first column, columns spanned,
 // picture shape, how far it drops below the top of its row (0-2)]. A row of slots sits side by side.
@@ -98,7 +92,8 @@ function Grid({ images, idx, open, variant, section }: { images: Img[]; idx: num
               alt={m.alt}
               width={m.w}
               height={m.h}
-              priority={k === 0}
+              loading={k === 0 ? 'eager' : undefined}
+              fetchPriority={k === 0 ? 'high' : undefined}
               sizes={span >= 9 ? '100vw' : '(max-width: 560px) 100vw, 60vw'}
             />
             <span className="cap">{m.alt}</span>
@@ -111,6 +106,9 @@ function Grid({ images, idx, open, variant, section }: { images: Img[]; idx: num
 
 export default function ProjectGallery({ images, sections, variant = 0 }: { images: Img[]; sections: Project['sections']; variant?: number }) {
   const [index, setIndex] = useState(-1)
+  // Mount the lightbox on first open and keep it, so its close animation still plays.
+  const [opened, setOpened] = useState(false)
+  if (index >= 0 && !opened) setOpened(true)
   // The phone-only cover picture above the text (ProjectCover) opens this lightbox too.
   useEffect(() => {
     const on = (e: Event) => setIndex((e as CustomEvent<number>).detail)
@@ -133,21 +131,7 @@ export default function ProjectGallery({ images, sections, variant = 0 }: { imag
           </section>
         ))
       )}
-      <Lightbox
-        open={index >= 0}
-        index={index}
-        close={() => setIndex(-1)}
-        on={{ view: ({ index: i }) => setIndex(i) }}
-        slides={images.map((m) => ({ src: m.src, width: m.w, height: m.h, alt: m.alt, description: m.alt }))}
-        plugins={[Zoom, Thumbnails, Captions, Counter, Fullscreen]}
-        zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true, doubleClickMaxStops: 2 }}
-        thumbnails={{ width: 100, height: 66, border: 0, gap: 8, imageFit: 'cover' }}
-        captions={{ descriptionTextAlign: 'center' }}
-        counter={{ container: { style: { top: 0, bottom: 'unset' } } }}
-        carousel={{ finite: images.length < 3 }}
-        labels={{ Close: 'Close', Next: 'Next image', Previous: 'Previous image' }}
-        styles={{ container: { backgroundColor: 'rgba(12,12,12,.97)' } }}
-      />
+      {opened && <ProjectLightbox images={images} index={index} setIndex={setIndex} />}
     </>
   )
 }

@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: PageProps<'/journal/[slug]
         <p className="dek">{a.excerpt}</p>
       </header>
       <figure className="jcover">
-        <Image src={a.coverImage} alt={a.coverAlt} fill sizes="100vw" priority />
+        <Image src={a.coverImage} alt={a.coverAlt} fill sizes="100vw" preload fetchPriority="high" />
       </figure>
       <div className="prose">
         <Mdx source={a.body} />
