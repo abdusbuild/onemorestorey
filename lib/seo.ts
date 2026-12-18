@@ -42,7 +42,9 @@ export function ogImage(kind: 'work' | 'journal', slug: string) {
 
 type PageMeta = {
   title?: string // omit on the home page to use the root default title
-  description: string
+  description: string // search description, up to ~160 characters
+  // Link-preview line, under 110 characters. Without one, the description is shortened.
+  previewDescription?: string
   path: string // '/' or '/work/x', no trailing slash
   image?: string
   imageAlt?: string
@@ -56,9 +58,9 @@ type PageMeta = {
  * Next merges metadata shallowly, so a page that set only openGraph.images would otherwise
  * lose the siteName, locale and type set in the root layout.
  */
-export function pageMeta({ title, description, path: p, image = seo.defaultImage, imageAlt, noindex, type = 'website', article }: PageMeta): Metadata {
+export function pageMeta({ title, description, previewDescription, path: p, image = seo.defaultImage, imageAlt, noindex, type = 'website', article }: PageMeta): Metadata {
   const shareTitle = ogTitle(title)
-  const shareDescription = clip(description, OG_DESC_MAX)
+  const shareDescription = clip(previewDescription ?? description, OG_DESC_MAX)
   // The fallback image always gets its own alt, even on a page that passed one for its own cover.
   const alt = image === seo.defaultImage ? seo.defaultImageAlt : (imageAlt ?? title ?? site.name)
   const images = [{ url: image, ...OG, alt }]

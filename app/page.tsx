@@ -13,6 +13,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   description:
     'Architects and interior designers in Sonipat, working across Delhi NCR. We design new houses, extra floors and interiors in Sonipat, Delhi, Gurugram and Rohtak.',
+  previewDescription: 'Architecture and interiors for homes, offices and institutions. Sonipat, working across Delhi NCR.',
   path: '/',
 })
 

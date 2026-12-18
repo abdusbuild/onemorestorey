@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMeta({
   title: 'About the studio: architects in Sonipat',
   description:
     'Architecture and interior design studio in Sonipat, run by Bhumik Walia. Houses, extra floors and interiors for clients in Delhi, Gurugram, Rohtak and Sonipat.',
+  previewDescription: 'An architecture and interiors studio in Sonipat, run by Bhumik Walia, working across Delhi NCR.',
   path: '/about',
 })
 
