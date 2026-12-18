@@ -86,6 +86,12 @@ export function getCategories() {
   return [...map].map(([name, count]) => ({ name, slug: toSlug(name), count }))
 }
 
+// Thin pages: a category page is only worth indexing once it lists a few articles. Below this it
+// is noindex, follow and left out of sitemap.xml; it is re-enabled automatically when a category
+// reaches 3 or more published articles.
+export const MIN_ARTICLES_TO_INDEX_CATEGORY = 3
+export const isIndexedCategory = (c: { count: number }) => c.count >= MIN_ARTICLES_TO_INDEX_CATEGORY
+
 export const getByCategory = (catSlug: string) => getArticles().filter((a) => toSlug(a.category) === catSlug)
 
 /** Same category first, then the most recent others. */

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import JournalIndex from '@/components/journal/JournalIndex'
-import { getCategories } from '@/lib/journal'
+import { getCategories, isIndexedCategory } from '@/lib/journal'
 import { breadcrumbs, ldJson, pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
@@ -17,6 +17,8 @@ export async function generateMetadata({ params }: PageProps<'/journal/category/
     title: `${c.name} | Journal`,
     description: `Journal articles on ${c.name.toLowerCase()} from onemorestorey, an architecture and interior design studio in Sonipat working across Delhi NCR.`,
     path: `/journal/category/${c.slug}`,
+    // noindex, follow until the category has 3+ articles (see isIndexedCategory in lib/journal.ts).
+    noindex: !isIndexedCategory(c),
   })
 }
 
