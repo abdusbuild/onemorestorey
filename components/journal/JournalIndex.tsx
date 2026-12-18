@@ -13,7 +13,7 @@ export default function JournalIndex({ category }: { category?: { name: string; 
         <h1>{category ? category.name : 'The Journal'}</h1>
         <p>{category
           ? <>Articles filed under {category.name.toLowerCase()}. <Link href="/journal">See all articles</Link>.</>
-          : 'Notes from the studio on designing for this climate, how our projects take shape, and what we learn along the way.'}</p>
+          : 'What we have written about our projects, and about building houses in and around Delhi.'}</p>
       </header>
       {cats.length > 1 && (
         <nav className="filters jcats" aria-label="Journal categories">
