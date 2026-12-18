@@ -1,6 +1,6 @@
 export const services = [
-  ['Architecture', 'New houses, extensions and added floors, from plot study to working drawings.'],
-  ['Interiors', 'Complete interiors for homes: planning, joinery, lighting, materials and furniture.'],
-  ['Hospitality', 'Restaurants, bars and cafes, designed around how guests move and how staff work.'],
-  ['Visualisation', 'Photoreal 3D views of every project before construction starts, so decisions are made early.'],
+  ['Architecture', 'Homes, commercial buildings and institutional projects. New buildings, extra floors on existing ones, and extensions, from the plot study to working drawings.'],
+  ['Interiors', 'Interiors for homes, shops, restaurants and offices: the layout, joinery, lighting, materials and furniture.'],
+  ['3D visualisation', 'Photoreal renders of the design before anything is built, while changing your mind is still cheap.'],
+  ['Planning consultation', 'Advice before you commit to a design: what your plot or building allows, and how best to lay it out.'],
 ] as const
