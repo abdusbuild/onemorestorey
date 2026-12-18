@@ -1,17 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import ProjectCard from '@/components/ProjectCard'
-import ProjectIndex from '@/components/ProjectIndex'
+import ProjectReel from '@/components/ProjectReel'
 import HScroll from '@/components/HScroll'
 import ArticleCard from '@/components/journal/ArticleCard'
-import { getProject, projects } from '@/lib/projects'
 import { getArticles } from '@/lib/journal'
 import { services } from '@/lib/services'
 import { site } from '@/lib/site'
-
-const featured = ['ravi-residence', 'restaurant-and-bar', 'neelakantha', 'sonipat-residence']
-  .map((s) => getProject(s))
-  .filter((p) => p !== undefined)
 
 export default function Home() {
   const articles = getArticles()
@@ -30,10 +24,11 @@ export default function Home() {
         </div>
       </div>
 
-      <section id="work">
+      <section id="work" className="home-work">
         <div className="wrap">
-          <div className="head"><h2>Selected work</h2><Link className="more" href="/work">View all projects</Link></div>
-          <div className="grid works">{featured.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+          <h2>Projects</h2>
+          <ProjectReel />
+          <Link className="more" href="/work">All projects &rarr;</Link>
         </div>
       </section>
 
@@ -45,16 +40,6 @@ export default function Home() {
             <Link className="btn" href="/about">About the studio</Link>
           </div>
           <ul>{services.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
-        </div>
-      </section>
-
-      <section id="projects" className="home-index">
-        <div className="wrap">
-          <div className="head">
-            <h2>Index <sup className="count">{projects.length}</sup></h2>
-            <p className="k key"><b>3D</b> visualisation of the design <span aria-hidden="true">·</span> <b>Photo</b> built and photographed</p>
-          </div>
-          <ProjectIndex />
         </div>
       </section>
 
