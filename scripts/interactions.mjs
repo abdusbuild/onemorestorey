@@ -1,8 +1,13 @@
 // Interaction checks on mobile (375) and desktop (1280). Run against a production server.
-//   node scripts/interactions.mjs [baseUrl]
+//   node scripts/interactions.mjs [baseUrl] [--send-enquiry]
+// The contact form is only submitted with valid data when --send-enquiry is given: that submit
+// runs the real server action, which emails the studio if RESEND_API_KEY is set. Without the
+// flag, only submits that the server rejects (and so never sends) are made.
 import { chromium } from '@playwright/test'
 
-const BASE = process.argv[2] ?? 'http://localhost:3100'
+const args = process.argv.slice(2)
+const SEND_ENQUIRY = args.includes('--send-enquiry')
+const BASE = args.find((a) => !a.startsWith('--')) ?? 'http://localhost:3100'
 const results = []
 const check = (vp, name, ok, detail = '') => { results.push({ vp, name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} [${vp}] ${name}${detail ? ' – ' + detail : ''}`) }
 
@@ -48,7 +53,10 @@ for (const vp of [{ name: '375', width: 375, height: 812, mobile: true }, { name
 
   // --- Lightbox
   await page.goto(BASE + '/work/ravi-residence', { waitUntil: 'networkidle' })
-  const thumb = page.locator('.pimg').first()
+  // Phones show the cover under the title and hide the gallery's first image; desktop the reverse.
+  const opener = vp.mobile ? '.pcover' : '.pimg'
+  const thumb = page.locator(opener).first()
+  await thumb.scrollIntoViewIfNeeded()
   await thumb.click()
   const lb = page.locator('.yarl__root')
   await lb.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {})
@@ -84,7 +92,7 @@ for (const vp of [{ name: '375', width: 375, height: 812, mobile: true }, { name
   await page.keyboard.press('Escape'); await page.waitForTimeout(600)
   check(vp.name, 'lightbox: Esc closes', !(await lb.isVisible().catch(() => false)))
   check(vp.name, 'lightbox: body scroll unlocked after close', await page.evaluate(() => getComputedStyle(document.body).overflow !== 'hidden' && getComputedStyle(document.documentElement).overflow !== 'hidden'))
-  const focusBack = await page.evaluate(() => document.activeElement?.classList.contains('pimg'))
+  const focusBack = await page.evaluate((cls) => document.activeElement?.classList.contains(cls), opener.slice(1))
   check(vp.name, 'lightbox: focus returns to the opening image', focusBack)
   await thumb.click(); await lb.waitFor({ state: 'visible' })
   await closeBtn.click(); await page.waitForTimeout(600)
@@ -128,7 +136,8 @@ for (const vp of [{ name: '375', width: 375, height: 812, mobile: true }, { name
   check(vp.name, 'form: typed +91 is dropped', (await page.inputValue('input[name=phone]')) === '9876543210')
   await page.fill('input[name=phone]', '123')
   check(vp.name, 'form: short phone blocked by validation', await page.evaluate(() => !document.querySelector('input[name=phone]').checkValidity()))
-  // A bad email gets past the browser (type=email accepts a@b) but not the server.
+  // A bad email gets past the browser (type=email accepts a@b) but not the server, which
+  // rejects it before anything is sent: safe to submit.
   await page.fill('input[name=phone]', '98765 43210'); await page.fill('input[name=email]', 'a@b')
   await page.check('input[name=consent]')
   await submit.click()
@@ -140,13 +149,19 @@ for (const vp of [{ name: '375', width: 375, height: 812, mobile: true }, { name
   await page.fill('input[name=email]', '')
   check(vp.name, 'form: values kept after error', (await page.inputValue('input[name=name]')) === 'Test Person')
   check(vp.name, 'form: error announced (role=alert or aria-live)', await msg.evaluate((e) => e.getAttribute('role') === 'alert' || e.getAttribute('aria-live') === 'assertive').catch(() => false), await msg.getAttribute('role').catch(() => ''))
-  await page.fill('input[name=phone]', '98765 43210'); await page.check('input[name=consent]')
-  await submit.click()
-  await page.waitForTimeout(1500)
-  const m2 = await page.locator('.sent').first().innerText().catch(() => '')
-  check(vp.name, 'form: valid submit reaches server (success, or "not configured" without RESEND_API_KEY)', /Thank you|not working right now/.test(m2), m2)
-  const pend = await submit.isDisabled().catch(() => false)
-  check(vp.name, 'form: button re-enabled after response', !pend)
+  if (SEND_ENQUIRY) {
+    // Real submit: emails the studio when RESEND_API_KEY is set, and opens WhatsApp in the page.
+    await page.fill('input[name=phone]', '98765 43210'); await page.check('input[name=consent]')
+    await submit.click()
+    await page.waitForTimeout(1500)
+    const m2 = await page.locator('.sent').first().innerText().catch(() => '')
+    check(vp.name, 'form: valid submit accepted by server', /Opening WhatsApp|Thank you/.test(m2), m2)
+    const pend = await submit.isDisabled().catch(() => false)
+    check(vp.name, 'form: button re-enabled after response', !pend)
+    await page.goto(BASE + '/contact', { waitUntil: 'networkidle' })
+  } else {
+    console.log(`SKIP [${vp.name}] form: valid submit (sends a real enquiry; run with --send-enquiry)`)
+  }
 
   // --- FAQ disclosure
   const faq = page.locator('.faqs details').first()
