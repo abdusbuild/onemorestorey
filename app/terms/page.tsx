@@ -16,8 +16,8 @@ export default function Terms() {
 
       <h2>What the site shows</h2>
       <ul>
-        <li>Projects marked &ldquo;In design&rdquo; are shown with computer-generated visualisations. They show the intended design and may differ from what is finally built.</li>
-        <li>Projects marked &ldquo;Completed&rdquo; have been built. Photographs may have been edited for colour and exposure.</li>
+        <li>Images labelled as 3D visualisations are computer-generated. They show the intended design and may differ from what is finally built.</li>
+        <li>Photographs may have been edited for colour and exposure.</li>
         <li>Descriptions of services are general information, not an offer or a quotation. Fees, scope and timelines are agreed only in writing.</li>
       </ul>
 
@@ -37,7 +37,7 @@ export default function Terms() {
       <p>These terms are governed by the laws of India. Courts at {site.courts} have exclusive jurisdiction over any dispute about the site.</p>
 
       <h2>Contact</h2>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a>, <F v={site.phone} />, <F v={site.address} />, {site.city}.</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a>, <a href={site.phoneHref}>{site.phone}</a>, <F v={site.address} />, {site.city}.</p>
     </article>
   )
 }
