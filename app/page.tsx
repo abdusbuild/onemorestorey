@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/seo'
 // No title: the home page uses the root layout's default title.
 export const metadata: Metadata = pageMeta({
   description:
-    'Architects and interior designers in Sonipat, working across Delhi NCR. onemorestorey designs new houses, extra floors and interiors for clients in Sonipat, Delhi, Gurugram and Rohtak.',
+    'Architects and interior designers in Sonipat, working across Delhi NCR. We design new houses, extra floors and interiors in Sonipat, Delhi, Gurugram and Rohtak.',
   path: '/',
 })
 

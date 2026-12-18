@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
   title: 'Terms of use',
-  description: 'Terms for using the onemorestorey website.',
+  description: 'The terms for using the onemorestorey website, run by an architecture and interior design studio in Sonipat, Haryana.',
   path: '/terms',
   noindex: true,
 })

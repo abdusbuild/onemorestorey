@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = pageMeta({
   title: 'About the studio: architects in Sonipat',
   description:
-    'onemorestorey is an architecture and interior design studio in Sonipat, run by Bhumik Walia. We design houses, extra floors and interiors for clients across Delhi NCR: Delhi, Gurugram, Rohtak and Sonipat.',
+    'Architecture and interior design studio in Sonipat, run by Bhumik Walia. Houses, extra floors and interiors for clients in Delhi, Gurugram, Rohtak and Sonipat.',
   path: '/about',
 })
 

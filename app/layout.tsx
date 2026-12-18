@@ -64,7 +64,7 @@ export const viewport: Viewport = {
 }
 
 const description =
-  'onemorestorey is an architecture and interior design studio in Sonipat. Architects for new houses, extra floors and interiors across Delhi NCR: Sonipat, Delhi, Gurugram and Rohtak.'
+  'Architects and interior designers in Sonipat, working across Delhi NCR. We design new houses, extra floors and interiors in Sonipat, Delhi, Gurugram and Rohtak.'
 
 // Defaults for every page. Each page sets its own title, description, canonical, Open Graph and
 // Twitter card through pageMeta() in lib/seo.ts. No canonical here, so the 404 page has none.

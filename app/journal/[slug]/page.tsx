@@ -6,7 +6,7 @@ import ArticleCard, { Meta } from '@/components/journal/ArticleCard'
 import Mdx from '@/components/journal/Mdx'
 import { getArticle, getArticles, getNeighbours, getRelated } from '@/lib/journal'
 import { site } from '@/lib/site'
-import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta } from '@/lib/seo'
+import { abs, breadcrumbs, clip, ids, ldJson, ogImage, pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }))
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<'/journal/[slug]'>)
   if (!a) return {}
   return pageMeta({
     title: a.title,
-    description: a.excerpt,
+    description: clip(a.excerpt, 160),
     path: `/journal/${a.slug}`,
     image: ogImage('journal', a.slug),
     imageAlt: a.coverAlt,
