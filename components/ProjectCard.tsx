@@ -10,7 +10,7 @@ export default function ProjectCard({ p }: { p: Project }) {
       </div>
       <div className="meta">
         <div><h3>{p.name}</h3><div className="k">{[p.type, p.city].filter(Boolean).join(', ')}</div></div>
-        <span className={`tag ${p.status === 'Built' ? 'built' : ''}`}>{statusLabel(p)}</span>
+        {p.status && <span className="tag built">{statusLabel(p)}</span>}
       </div>
     </Link>
   )
