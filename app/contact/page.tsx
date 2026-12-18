@@ -3,11 +3,14 @@ import Image from 'next/image'
 import EnquiryForm from '@/components/EnquiryForm'
 import Faqs from '@/components/Faqs'
 import { site } from '@/lib/site'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contact onemorestorey, an architecture and interiors studio based in Sonipat, working across Delhi NCR.',
-}
+export const metadata: Metadata = pageMeta({
+  title: 'Contact an architect in Sonipat',
+  description:
+    'Call, WhatsApp or email onemorestorey about a new house, an extra floor or an interior in Sonipat, Delhi, Gurugram or Rohtak. Our studio is at Rishika Galleria, Sonipat.',
+  path: '/contact',
+})
 
 export default function Contact() {
   return (

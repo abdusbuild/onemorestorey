@@ -11,6 +11,8 @@ export type Project = {
   status: '' | 'Completed'
   // What the images are: 'render' = 3D visualisations, 'photo' = photographs.
   visual: 'render' | 'photo'
+  // YYYY-MM-DD: when this project's text or images last changed. Used as lastModified in the sitemap.
+  updatedAt: string
   scope: string
   summary: string
   images: Img[]

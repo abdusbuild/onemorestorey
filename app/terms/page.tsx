@@ -2,8 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import F from '@/components/F'
 import { site } from '@/lib/site'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Terms of use', description: 'Terms for using the onemorestorey website.' }
+export const metadata: Metadata = pageMeta({
+  title: 'Terms of use',
+  description: 'Terms for using the onemorestorey website.',
+  path: '/terms',
+  noindex: true,
+})
 
 export default function Terms() {
   return (

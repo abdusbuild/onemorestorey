@@ -6,6 +6,7 @@ import ProjectCard from '@/components/ProjectCard'
 import ProjectCover from '@/components/ProjectCover'
 import ProjectGallery from '@/components/ProjectGallery'
 import { getProject, projects, statusLabel } from '@/lib/projects'
+import { ogImage, pageMeta, projectDescription, projectTitle } from '@/lib/seo'
 
 
 export function generateStaticParams() {
@@ -15,7 +16,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): Promise<Metadata> {
   const p = getProject((await params).slug)
   if (!p) return {}
-  return { title: p.name, description: p.summary, openGraph: { images: [p.images[0].src] } }
+  return pageMeta({
+    title: projectTitle(p),
+    description: projectDescription(p),
+    path: `/work/${p.slug}`,
+    image: ogImage('work', p.slug),
+    imageAlt: p.images[0].alt,
+  })
 }
 
 export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>) {

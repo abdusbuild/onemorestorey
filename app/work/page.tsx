@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import WorkGrid from '@/components/WorkGrid'
 import { projects } from '@/lib/projects'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Work',
-  description: 'Homes, interiors and commercial projects by onemorestorey, an architecture and interiors studio working across Delhi NCR.',
-}
+export const metadata: Metadata = pageMeta({
+  title: 'Architecture and interior design projects',
+  description:
+    'Houses, home interiors, a restaurant and an office designed by onemorestorey, architects and interior designers in Sonipat working across Delhi, Gurugram and Rohtak.',
+  path: '/work',
+})
 
 export default function Work() {
   return (

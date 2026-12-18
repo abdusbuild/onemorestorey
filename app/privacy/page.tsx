@@ -2,8 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import F from '@/components/F'
 import { site } from '@/lib/site'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Privacy policy', description: 'How onemorestorey collects, uses and protects personal data under the DPDP Act, 2023.' }
+export const metadata: Metadata = pageMeta({
+  title: 'Privacy policy',
+  description: 'How onemorestorey collects, uses and protects personal data under the DPDP Act, 2023.',
+  path: '/privacy',
+  noindex: true,
+})
 
 export default function Privacy() {
   return (

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import JournalIndex from '@/components/journal/JournalIndex'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Journal',
-  description: 'Notes from onemorestorey, an architecture studio working across Delhi NCR: designing for the summer heat, adding a floor, how a design gets made, and our own office.',
-  alternates: { canonical: '/journal' },
-  openGraph: { title: 'The Journal | onemorestorey', url: '/journal', images: ['/img/projects/rohtak-residence/01.jpg'] },
-}
+export const metadata: Metadata = pageMeta({
+  title: 'Journal: notes on houses and interiors in Delhi NCR',
+  description:
+    'Notes from onemorestorey, an architecture studio in Sonipat: designing houses for the Delhi NCR summer, adding a floor to your house, how a design gets made, and our own office.',
+  path: '/journal',
+})
 
 export default function Journal() {
   return <JournalIndex />

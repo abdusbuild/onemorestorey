@@ -1,0 +1,114 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import type { Metadata } from 'next'
+import type { Project } from '@/lib/projects'
+import { site } from '@/lib/site'
+
+// Search and social settings shared by every page. Studio contact details live in lib/site.ts.
+export const seo = {
+  // Verified from the Google Maps pin for Rishika Galleria, Sonipat.
+  geo: { latitude: 28.9960278, longitude: 77.0817119 },
+  // Only profiles that exist. TODO: add the Google Business Profile, LinkedIn, Houzz etc. once they are live.
+  sameAs: ['https://www.instagram.com/onemorestorey_/'],
+  areaServed: ['Sonipat', 'Delhi', 'Gurugram', 'Rohtak'],
+  logo: '/icons/icon-512.png',
+  // YYYY-MM-DD: when the static pages (home, work, journal, about, contact) last changed. Bump on edits.
+  pagesUpdated: '2026-12-18',
+  defaultImage: '/og/default.jpg',
+}
+
+const OG = { width: 1200, height: 630 }
+
+/** The 1200x630 share image made by scripts/og.mjs, or the default one if it hasn't been generated yet. */
+export function ogImage(kind: 'work' | 'journal', slug: string) {
+  const rel = `/og/${kind}/${slug}.jpg`
+  return fs.existsSync(path.join(process.cwd(), 'public', rel)) ? rel : seo.defaultImage
+}
+
+type PageMeta = {
+  title?: string // omit on the home page to use the root default title
+  description: string
+  path: string // '/' or '/work/x', no trailing slash
+  image?: string
+  imageAlt?: string
+  noindex?: boolean
+  type?: 'website' | 'article'
+  article?: { publishedTime: string; modifiedTime: string; section: string }
+}
+
+/**
+ * Title, description, canonical, Open Graph and Twitter card for one page, always together.
+ * Next merges metadata shallowly, so a page that set only openGraph.images would otherwise
+ * lose the siteName, locale and type set in the root layout.
+ */
+export function pageMeta({ title, description, path: p, image = seo.defaultImage, imageAlt, noindex, type = 'website', article }: PageMeta): Metadata {
+  const fullTitle = title ? `${title} | ${site.name}` : undefined
+  const images = [{ url: image, ...OG, alt: imageAlt ?? title ?? site.name }]
+  return {
+    ...(title ? { title } : {}),
+    description,
+    alternates: { canonical: p },
+    robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
+    openGraph: {
+      type,
+      siteName: site.name,
+      locale: 'en_IN',
+      url: p,
+      ...(fullTitle ? { title: fullTitle } : {}),
+      description,
+      images,
+      ...(article ?? {}),
+    },
+    twitter: { card: 'summary_large_image', ...(fullTitle ? { title: fullTitle } : {}), description, images },
+  }
+}
+
+/** Absolute URL on the canonical host. */
+export const abs = (p: string) => new URL(p, site.url).toString().replace(/\/$/, '')
+
+export const ids = {
+  org: `${site.url}/#organization`,
+  website: `${site.url}/#website`,
+}
+
+/** Serialise JSON-LD for a <script> tag, escaping "<" so content can't close the tag. */
+export const ldJson = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') })
+
+export function breadcrumbs(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', path: '/' }, ...items].map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: abs(it.path),
+    })),
+  }
+}
+
+const typePhrase: Record<Project['type'], string> = {
+  Architecture: 'architecture',
+  Interiors: 'interior design',
+  Hospitality: 'restaurant interior design',
+  Workplace: 'office interior design',
+}
+
+/** "Rohtak Residence: architecture in Rohtak". The city is left out when it isn't known. */
+export function projectTitle(p: Project) {
+  const city = p.city.split(',')[0].trim()
+  return `${p.name}: ${typePhrase[p.type]}${city ? ` in ${city}` : ''}`
+}
+
+/** The project summary cut to about 155 characters, at a sentence end if possible. */
+export function projectDescription(p: Project) {
+  return clip(p.summary, 155)
+}
+
+export function clip(text: string, max: number) {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const sentence = cut.lastIndexOf('. ')
+  if (sentence > max * 0.5) return cut.slice(0, sentence + 1)
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…'
+}

@@ -6,6 +6,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Living, dining, kitchen, puja room, staircase, master bedroom and walk-in wardrobe",
   "summary": "Interiors for a family house with a double-height living room. The ground floor is open, with a tall timber jali standing between the living and dining areas. Upstairs we did the main bedroom and its walk-in wardrobe.",
   "images": [
@@ -190,6 +191,7 @@
   "type": "Hospitality",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Bar, dining hall and reception",
   "summary": "A bar, a dining hall and a reception. The bar has a curved, fluted timber counter under timber arches. The dining hall is lighter, with stone floors, linen curtains and rattan lamps.",
   "images": [
@@ -298,6 +300,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Living rooms, kitchen and three bedrooms",
   "summary": "Interiors for a family house: a double-height living room, the kitchen and three bedrooms. Fluted panels and slatted timber ceilings repeat through the house. The kitchen is the one room with colour in it, in sage-green tiles.",
   "images": [
@@ -434,6 +437,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Lobby, drawing room, dining, kitchen and bedrooms",
   "summary": "Interiors for a family house, from the entrance lobby through to the bedrooms. Panelled walls and cove lighting throughout, and a different wall in each bedroom: botanical wallpaper in one, classical mouldings in another.",
   "images": [
@@ -556,6 +560,7 @@
   "type": "Architecture",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Facade and interiors: living room and bedrooms",
   "summary": "A three-storey house in Sonipat with a white classical front, tall pilasters and planted terraces above a covered car porch. We designed the living room and bedrooms as well.",
   "images": [
@@ -665,6 +670,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Double-height lounge, living rooms and staircase",
   "summary": "A lounge two floors high under a carved timber ceiling, with glass pendants hanging down past the upper gallery. Below it, living rooms in white and walnut and a floating glass staircase.",
   "images": [
@@ -739,6 +745,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Bedrooms",
   "summary": "Two bedrooms. Arched panels lit from behind the main bed, tall fluted wardrobes, and a study desk built into the second room. Taupe, white and timber.",
   "images": [
@@ -807,6 +814,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Bedrooms",
   "summary": "Bedrooms in cream panelling and walnut, with full-height wardrobes, thin pendant lights and low beds.",
   "images": [
@@ -875,6 +883,7 @@
   "type": "Interiors",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Entertainment room and home theatre",
   "summary": "A games room and a home theatre. Pool table, bar counter and dark panelling in one, deep seats and a wall of small star lights in the other.",
   "images": [
@@ -915,6 +924,7 @@
   "type": "Workplace",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Reception and lounge",
   "summary": "Our own office. A small reception and lounge with curved plaster walls, arched openings and a grey and stone palette.",
   "images": [
@@ -962,6 +972,7 @@
   "type": "Architecture",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Facade",
   "summary": "A wide two-storey house in Rohtak on a low stone plinth. The roof reaches well out over the upper terrace, the balconies are planted, and a timber fin and screen wall mark the front door.",
   "images": [
@@ -987,6 +998,7 @@
   "type": "Architecture",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Facade",
   "summary": "A three-storey house on a narrow plot in Samalkha. The top floor is a box held in a steel frame, faced with timber slats and stone panels. The ground floor is set back to make room for the car porch.",
   "images": [
@@ -1012,6 +1024,7 @@
   "type": "Architecture",
   "status": "",
   "visual": "render",
+  "updatedAt": "2026-12-18",
   "scope": "Facade",
   "summary": "A four-storey house with a narrow front. Arched openings in thick lime-plaster walls, timber soffits, and planted balconies on every floor.",
   "images": [
@@ -1037,6 +1050,7 @@
   "type": "Architecture",
   "status": "",
   "visual": "photo",
+  "updatedAt": "2026-12-18",
   "scope": "Building and facade",
   "summary": "A four-storey corner building in Delhi. Shops sit behind a black stone base at street level, with pale plaster and classical mouldings on the floors above.",
   "images": [

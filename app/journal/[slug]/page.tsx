@@ -6,6 +6,7 @@ import ArticleCard, { Meta } from '@/components/journal/ArticleCard'
 import Mdx from '@/components/journal/Mdx'
 import { getArticle, getArticles, getNeighbours, getRelated } from '@/lib/journal'
 import { site } from '@/lib/site'
+import { ogImage, pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }))
@@ -14,22 +15,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/journal/[slug]'>): Promise<Metadata> {
   const a = getArticle((await params).slug)
   if (!a) return {}
-  return {
+  return pageMeta({
     title: a.title,
     description: a.excerpt,
-    alternates: { canonical: `/journal/${a.slug}` },
-    openGraph: {
-      type: 'article',
-      title: a.title,
-      description: a.excerpt,
-      url: `/journal/${a.slug}`,
-      publishedTime: a.publishedAt,
-      modifiedTime: a.updatedAt ?? a.publishedAt,
-      section: a.category,
-      images: [{ url: a.coverImage, alt: a.coverAlt }],
-    },
-    twitter: { card: 'summary_large_image', title: a.title, description: a.excerpt, images: [a.coverImage] },
-  }
+    path: `/journal/${a.slug}`,
+    image: ogImage('journal', a.slug),
+    imageAlt: a.coverAlt,
+    type: 'article',
+    article: { publishedTime: a.publishedAt, modifiedTime: a.updatedAt ?? a.publishedAt, section: a.category },
+  })
 }
 
 export default async function ArticlePage({ params }: PageProps<'/journal/[slug]'>) {

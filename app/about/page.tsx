@@ -3,11 +3,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { services } from '@/lib/services'
 import { site } from '@/lib/site'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'onemorestorey is an architecture and interiors studio based in Sonipat, working across Delhi NCR: Delhi, Gurugram, Rohtak and Sonipat.',
-}
+export const metadata: Metadata = pageMeta({
+  title: 'About the studio: architects in Sonipat',
+  description:
+    'onemorestorey is an architecture and interior design studio in Sonipat, run by Bhumik Walia. We design houses, extra floors and interiors for clients across Delhi NCR: Delhi, Gurugram, Rohtak and Sonipat.',
+  path: '/about',
+})
 
 const values = [
   ['We tell you what is real.', 'Every render on this site is labelled as a render, so you never mistake a visualisation for a photograph. When we show you a design, we also tell you what the lighting and the camera angle are flattering.'],

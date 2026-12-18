@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import JournalIndex from '@/components/journal/JournalIndex'
 import { getCategories } from '@/lib/journal'
+import { pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return getCategories().map((c) => ({ category: c.slug }))
@@ -12,11 +13,11 @@ const find = (slug: string) => getCategories().find((c) => c.slug === slug)
 export async function generateMetadata({ params }: PageProps<'/journal/category/[category]'>): Promise<Metadata> {
   const c = find((await params).category)
   if (!c) return {}
-  return {
+  return pageMeta({
     title: `${c.name} | Journal`,
-    description: `Journal articles on ${c.name.toLowerCase()} from onemorestorey, an architecture and interiors studio working across Delhi NCR.`,
-    alternates: { canonical: `/journal/category/${c.slug}` },
-  }
+    description: `Journal articles on ${c.name.toLowerCase()} from onemorestorey, an architecture and interior design studio in Sonipat working across Delhi NCR.`,
+    path: `/journal/category/${c.slug}`,
+  })
 }
 
 export default async function Category({ params }: PageProps<'/journal/category/[category]'>) {
