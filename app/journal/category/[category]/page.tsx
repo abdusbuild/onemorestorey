@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<'/journal/category/
   if (!c) return {}
   return {
     title: `${c.name} | Journal`,
-    description: `Journal articles on ${c.name.toLowerCase()} from onemorestorey, an architecture studio in Sonipat, Haryana.`,
+    description: `Journal articles on ${c.name.toLowerCase()} from onemorestorey, an architecture and interiors studio working across Delhi NCR.`,
     alternates: { canonical: `/journal/category/${c.slug}` },
   }
 }
