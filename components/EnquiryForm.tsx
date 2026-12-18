@@ -29,7 +29,7 @@ export default function EnquiryForm() {
     <form action={action} className="enq" key={state.message}>
       <div className="row2">
         <label>Name<input name="name" autoComplete="name" required maxLength={80} defaultValue={v.name} onInput={noDigits} /></label>
-        <label>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} defaultValue={v.phone} onInput={phoneChars} /></label>
+        <label>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={16} placeholder="98765 43210" defaultValue={v.phone} onInput={phoneChars} /></label>
       </div>
       <div className="row2">
         <label><span>Email <span className="opt">(optional)</span></span><input name="email" type="email" inputMode="email" autoComplete="email" maxLength={120} defaultValue={v.email} /></label>

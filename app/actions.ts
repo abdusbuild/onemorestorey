@@ -18,11 +18,15 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   // Honeypot: real people never see or fill this field.
   if (get('company')) return { ok: true, message: 'Thank you. We will be in touch within two working days.' }
 
+  // Indian mobile only: 10 digits starting 6-9, with an optional +91 / 91 / 0 in front.
   const digits = values.phone.replace(/[^\d]/g, '')
+  const mobile = digits.length === 12 && digits.startsWith('91') ? digits.slice(2)
+    : digits.length === 11 && digits.startsWith('0') ? digits.slice(1)
+    : digits
   if (values.name.length < 2 || values.name.length > 80) return { ok: false, message: 'Please add your name.', values }
   if (/[0-9\u0966-\u096F]/.test(values.name)) return { ok: false, message: 'Your name should not contain numbers.', values }
   if (/[^0-9+\-\s()]/.test(values.phone)) return { ok: false, message: 'The phone number can only have digits, spaces, brackets, + and -.', values }
-  if (digits.length < 10 || digits.length > 15) return { ok: false, message: 'Please add a phone number we can call, with at least 10 digits.', values }
+  if (!/^[6-9]\d{9}$/.test(mobile)) return { ok: false, message: 'Please add a 10-digit mobile number, for example 98765 43210.', values }
   if (values.email && (values.email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))) return { ok: false, message: 'That email address does not look right. You can also leave it empty.', values }
   if (!TYPES.includes(values.type)) values.type = 'Something else'
   if (values.city.length > 80 || values.msg.length > 3000) return { ok: false, message: 'That message is too long. Please shorten it.', values }
