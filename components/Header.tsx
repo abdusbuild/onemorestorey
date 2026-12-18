@@ -24,7 +24,11 @@ export default function Header() {
     if (!open) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpenOn(null); btn.current?.focus() } }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    // While the phone menu is open the page behind it must not scroll.
+    const html = document.documentElement
+    const prev = html.style.overflow
+    if (window.matchMedia('(max-width: 599px)').matches) html.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); html.style.overflow = prev }
   }, [open])
   const solid = !home || scrolled || open
   return (
@@ -48,6 +52,7 @@ export default function Header() {
           ))}
         </nav>
       </div>
+      {open && <div className="navshade" aria-hidden onClick={() => setOpenOn(null)} />}
     </header>
   )
 }
