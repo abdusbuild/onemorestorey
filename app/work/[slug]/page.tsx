@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import HScroll from '@/components/HScroll'
+import ProjectCard from '@/components/ProjectCard'
+import ProjectCover from '@/components/ProjectCover'
 import ProjectGallery from '@/components/ProjectGallery'
 import { getProject, projects, statusLabel } from '@/lib/projects'
 
@@ -19,15 +22,21 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
   const { slug } = await params
   const p = getProject(slug)
   if (!p) notFound()
+  // Other projects to look at: up to three of the same type, then other types, in list order after this one.
   const i = projects.indexOf(p)
-  const next = projects[(i + 1) % projects.length]
+  const others = [...projects.slice(i + 1), ...projects.slice(0, i)]
+  const same = others.filter((o) => o.type === p.type).slice(0, 3)
+  const more = [...same, ...others.filter((o) => o.type !== p.type), ...others.filter((o) => o.type === p.type && !same.includes(o))].slice(0, 6)
   return (
     <div className="wrap page">
-      <Link className="back" href="/work">&larr; All work</Link>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/work">Work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
+      </nav>
       <div className="ptop">
         <div>
           <div className="k">{[p.type, p.city].filter(Boolean).join(' | ')}</div>
           <h1>{p.name}</h1>
+          <ProjectCover img={p.images[0]} />
           <p className="desc">{p.summary}</p>
         </div>
         <dl>
@@ -44,9 +53,12 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
           <div className="wide"><dt>Scope</dt><dd>{p.scope}</dd></div>
         </dl>
       </div>
-      <p className="k small note">{p.status === 'Design' ? 'Images are 3D visualisations of the design. ' : ''}Click any image to enlarge and zoom.</p>
-      <ProjectGallery images={p.images} sections={p.sections} />
-      <div className="next"><div className="k">Next project</div><Link href={`/work/${next.slug}`}>{next.name} &rarr;</Link></div>
+      <p className="k small note">{p.visual === 'render' ? 'Images are 3D visualisations of the design. ' : ''}Open any image to enlarge and zoom.</p>
+      <ProjectGallery images={p.images} sections={p.sections} variant={i} />
+      <section className="more-work" aria-labelledby="more-h">
+        <div className="head"><h2 id="more-h">More projects</h2><Link className="more" href="/work">View all projects</Link></div>
+        <HScroll label="More projects">{more.map((o) => <ProjectCard key={o.slug} p={o} />)}</HScroll>
+      </section>
     </div>
   )
 }
