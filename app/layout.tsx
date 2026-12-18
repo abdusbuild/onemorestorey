@@ -70,7 +70,7 @@ const description =
 // Twitter card through pageMeta() in lib/seo.ts. No canonical here, so the 404 page has none.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'Architect in Sonipat and Delhi NCR | onemorestorey', template: '%s | onemorestorey' },
+  title: { default: seo.defaultTitle, template: '%s | onemorestorey' },
   description,
   applicationName: site.name,
   appleWebApp: { title: site.name, statusBarStyle: 'default' },
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: site.name,
     locale: 'en_IN',
-    images: [{ url: seo.defaultImage, width: 1200, height: 630, alt: site.name }],
+    images: [{ url: seo.defaultImage, width: 1200, height: 630, type: 'image/jpeg', alt: seo.defaultImageAlt }],
   },
   twitter: { card: 'summary_large_image', images: [seo.defaultImage] },
 }
