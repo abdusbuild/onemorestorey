@@ -6,7 +6,7 @@ import ProjectCard from '@/components/ProjectCard'
 import ProjectCover from '@/components/ProjectCover'
 import ProjectGallery from '@/components/ProjectGallery'
 import { getProject, projects, statusLabel } from '@/lib/projects'
-import { ogImage, pageMeta, projectDescription, projectTitle } from '@/lib/seo'
+import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta, projectDescription, projectTitle } from '@/lib/seo'
 
 
 export function generateStaticParams() {
@@ -34,8 +34,26 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
   const others = [...projects.slice(i + 1), ...projects.slice(0, i)]
   const same = others.filter((o) => o.type === p.type).slice(0, 3)
   const more = [...same, ...others.filter((o) => o.type !== p.type), ...others.filter((o) => o.type === p.type && !same.includes(o))].slice(0, 6)
+  // A design, not a claim about the building: no dates, no status, no completion.
+  const work = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${abs(`/work/${p.slug}`)}#project`,
+    name: p.name,
+    headline: projectTitle(p),
+    description: p.summary,
+    url: abs(`/work/${p.slug}`),
+    genre: p.type,
+    about: p.scope,
+    image: p.images.slice(0, 6).map((m) => abs(m.src)),
+    creator: { '@id': ids.org },
+    ...(p.city ? { contentLocation: { '@type': 'Place', name: p.city } } : {}),
+    isPartOf: { '@id': ids.website },
+  }
+  const crumbs = breadcrumbs([{ name: 'Work', path: '/work' }, { name: p.name, path: `/work/${p.slug}` }])
   return (
     <div className="wrap page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([work, crumbs])} />
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/work">Work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
       </nav>

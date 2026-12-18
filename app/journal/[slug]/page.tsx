@@ -6,7 +6,7 @@ import ArticleCard, { Meta } from '@/components/journal/ArticleCard'
 import Mdx from '@/components/journal/Mdx'
 import { getArticle, getArticles, getNeighbours, getRelated } from '@/lib/journal'
 import { site } from '@/lib/site'
-import { ogImage, pageMeta } from '@/lib/seo'
+import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }))
@@ -37,18 +37,21 @@ export default async function ArticlePage({ params }: PageProps<'/journal/[slug]
     '@type': 'Article',
     headline: a.title,
     description: a.excerpt,
-    image: [`${site.url}${a.coverImage}`],
+    image: [abs(ogImage('journal', a.slug)), abs(a.coverImage)],
     datePublished: a.publishedAt,
     dateModified: a.updatedAt ?? a.publishedAt,
     articleSection: a.category,
+    inLanguage: 'en-IN',
     mainEntityOfPage: url,
     url,
-    author: { '@type': 'Organization', name: site.name, url: site.url },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/img/mark.png` } },
+    author: { '@type': 'Organization', '@id': ids.org, name: site.name, url: site.url },
+    publisher: { '@id': ids.org },
+    isPartOf: { '@id': ids.website },
   }
+  const crumbs = breadcrumbs([{ name: 'Journal', path: '/journal' }, { name: a.title, path: `/journal/${a.slug}` }])
   return (
     <article className="wrap page jarticle">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([jsonLd, crumbs])} />
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/journal">Journal</Link><span aria-hidden="true">/</span><span aria-current="page">{a.title}</span>
       </nav>

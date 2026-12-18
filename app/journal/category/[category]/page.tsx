@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import JournalIndex from '@/components/journal/JournalIndex'
 import { getCategories } from '@/lib/journal'
-import { pageMeta } from '@/lib/seo'
+import { breadcrumbs, ldJson, pageMeta } from '@/lib/seo'
 
 export function generateStaticParams() {
   return getCategories().map((c) => ({ category: c.slug }))
@@ -23,5 +23,11 @@ export async function generateMetadata({ params }: PageProps<'/journal/category/
 export default async function Category({ params }: PageProps<'/journal/category/[category]'>) {
   const c = find((await params).category)
   if (!c) notFound()
-  return <JournalIndex category={c} />
+  const crumbs = breadcrumbs([{ name: 'Journal', path: '/journal' }, { name: c.name, path: `/journal/category/${c.slug}` }])
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(crumbs)} />
+      <JournalIndex category={c} />
+    </>
+  )
 }
