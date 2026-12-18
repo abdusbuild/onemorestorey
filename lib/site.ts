@@ -20,7 +20,7 @@ export const site = {
   serviceProviders: '[hosting company, email provider, file storage, e.g. Vercel, Resend, Google Workspace]',
   enquiryRetention: '12 months',
   courts: 'Sonipat, Haryana',
-  policyUpdated: '[date of publishing]',
+  policyUpdated: '18 December 2026',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://onemorestorey.com',
 }
 

@@ -461,6 +461,12 @@ h3,.card h2,.card h3,.jcard h2,.jcard h3{font-weight:600}
 .contact .enq select{padding-right:24px}
 .contact .enq input:focus-visible,.contact .enq select:focus-visible,.contact .enq textarea:focus-visible{outline:0;border-bottom:2px solid var(--acc);margin-bottom:-1px}
 .contact .enq textarea{min-height:96px}
+/* phone: a fixed +91 in front of the 10-digit field, sharing its underline */
+.enq .tel{display:flex;align-items:center;gap:8px;border-bottom:1px solid #9d9d98}
+.enq .tel>span{font-size:16px;color:var(--mute);font-weight:400}
+.contact .enq .tel input{border-bottom:0}
+.contact .enq .tel:focus-within{border-bottom:2px solid var(--acc);margin-bottom:-1px}
+.contact .enq .tel input:focus-visible{border-bottom:0;margin-bottom:0}
 .contact .enq .consent{font-weight:400;color:var(--mute);font-size:14px}
 .contact .faqs{border-top:1px solid var(--line);padding-top:clamp(48px,7vw,96px)}
 @media(max-width:860px){.cform,.cstudio{grid-column:1/-1}.cstudio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cmail{margin-left:0;flex-basis:100%}}

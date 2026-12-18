@@ -27,6 +27,8 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   if (/[0-9\u0966-\u096F]/.test(values.name)) return { ok: false, message: 'Your name should not contain numbers.', values }
   if (/[^0-9+\-\s()]/.test(values.phone)) return { ok: false, message: 'The phone number can only have digits, spaces, brackets, + and -.', values }
   if (!/^[6-9]\d{9}$/.test(mobile)) return { ok: false, message: 'Please add a 10-digit mobile number, for example 98765 43210.', values }
+  values.phone = mobile // if a later field fails, the form gets back just the 10 digits
+  const phone = `+91 ${mobile.slice(0, 5)} ${mobile.slice(5)}`
   if (values.email && (values.email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))) return { ok: false, message: 'That email address does not look right. You can also leave it empty.', values }
   if (!TYPES.includes(values.type)) values.type = 'Something else'
   if (values.city.length > 80 || values.msg.length > 3000) return { ok: false, message: 'That message is too long. Please shorten it.', values }
@@ -37,7 +39,7 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
     `Hi ${site.name}, I would like to talk about a project.`,
     '',
     `Name: ${values.name}`,
-    `Phone: ${values.phone}`,
+    `Phone: ${phone}`,
     ...(values.email ? [`Email: ${values.email}`] : []),
     `Project type: ${values.type}`,
     `City: ${values.city || '-'}`,
@@ -53,7 +55,7 @@ export async function sendEnquiry(_prev: EnquiryState, form: FormData): Promise<
   if (key && to && from) {
     const text = [
       `Name: ${values.name}`,
-      `Phone: ${values.phone}`,
+      `Phone: ${phone}`,
       `Email: ${values.email || '-'}`,
       `Project type: ${values.type}`,
       `City: ${values.city || '-'}`,

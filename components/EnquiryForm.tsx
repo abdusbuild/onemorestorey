@@ -12,7 +12,21 @@ const only = (bad: RegExp) => (e: React.FormEvent<HTMLInputElement>) => {
   if (clean !== el.value) el.value = clean
 }
 const noDigits = only(/[0-9\u0966-\u096F]/g) // includes Devanagari digits
-const phoneChars = only(/[^0-9+\-\s()]/g)
+// Phone: the +91 is shown beside the field, so the field keeps just the 10-digit number.
+// A +91, 91 or 0 typed or pasted in front is dropped, and nothing past 10 digits is kept.
+const phoneDigits = (e: React.FormEvent<HTMLInputElement>) => {
+  const el = e.currentTarget
+  let v = el.value.replace(/[^\d+]/g, '')
+  if (v.startsWith('+')) {
+    if ('+91'.startsWith(v)) return // still typing the +91
+    v = v.startsWith('+91') ? v.slice(3) : v.slice(1)
+  }
+  v = v.replace(/\D/g, '')
+  if (v.length >= 12 && v.startsWith('91')) v = v.slice(2)
+  else if (v.length >= 11 && v.startsWith('0')) v = v.slice(1)
+  v = v.slice(0, 10)
+  if (v !== el.value) el.value = v
+}
 
 export default function EnquiryForm() {
   const [state, action, pending] = useActionState(sendEnquiry, initial)
@@ -29,7 +43,9 @@ export default function EnquiryForm() {
     <form action={action} className="enq" key={state.message}>
       <div className="row2">
         <label>Name<input name="name" autoComplete="name" required maxLength={80} defaultValue={v.name} onInput={noDigits} /></label>
-        <label>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={16} placeholder="98765 43210" defaultValue={v.phone} onInput={phoneChars} /></label>
+        <label>Phone
+          <span className="tel"><span aria-hidden>+91</span><input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[6-9][0-9]{9}" title="10-digit mobile number" placeholder="98765 43210" defaultValue={v.phone} onInput={phoneDigits} /></span>
+        </label>
       </div>
       <div className="row2">
         <label><span>Email <span className="opt">(optional)</span></span><input name="email" type="email" inputMode="email" autoComplete="email" maxLength={120} defaultValue={v.email} /></label>
