@@ -1,11 +1,11 @@
-:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#5d5d5a;--line:#dcdcd8;--band:#141414;--acc:#2643ff}
+:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#5d5d5a;--line:#dcdcd8;--band:#141414;--acc:#141414}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{margin:0 auto;padding:0 clamp(12px,2vw,28px)}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(32px,4.4vw,52px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .k{color:var(--mute);font-size:15px}
@@ -50,26 +50,38 @@ header.site.over:not(.solid) nav a:hover{color:#fff;text-decoration:underline}
 .hero p{margin:0;max-width:40ch;color:#e8e8e4}
 .hero .cap{font-size:14px;color:#cfcfca;margin-top:14px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid currentColor;text-decoration:none;font-weight:600;background:none;color:inherit;font:inherit;cursor:pointer}
-.btn.fill{background:#fff;color:#141414;border-color:#fff}
-.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn:disabled{opacity:.6;cursor:progress}
+/* Buttons: white at rest; on hover a colour fills them from the bottom up.
+   --fill is the hover colour, --fg the text colour at rest. The fill is a background
+   gradient grown from 0 to full height, so it works on links and buttons alike. */
+.btn,.filters button,.galnav button,.hs-btn{
+ --fill:var(--ink);--fg:var(--ink);
+ color:var(--fg);
+ background:#fff linear-gradient(var(--fill),var(--fill)) no-repeat 0 100%/100% 0;
+ transition:background-size .4s cubic-bezier(.7,0,.25,1),color .4s cubic-bezier(.7,0,.25,1),border-color .4s;
+ cursor:pointer}
+.btn:focus-visible,.filters button:focus-visible,.galnav button:focus-visible,.hs-btn:focus-visible,
+.btn:active,.filters button:active,.galnav button:active,.hs-btn:active{background-size:100% 100%;color:#fff;border-color:var(--fill)}
+@media(hover:hover){.btn:hover,.filters button:hover,.galnav button:hover,.hs-btn:hover{background-size:100% 100%;color:#fff;border-color:var(--fill)}}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--fill);text-decoration:none;font:inherit;font-weight:600}
+.btn.acc{--fill:var(--acc);--fg:var(--acc)}
+.btn:disabled{opacity:.6;cursor:progress;background-size:100% 0;color:var(--fg)}
+@media(prefers-reduced-motion:reduce){.btn,.filters button,.galnav button,.hs-btn{transition:none}}
 
 /* work */
 section{padding:clamp(64px,9vw,120px) 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);font:inherit;font-size:15px}
+.filters button[aria-pressed=true]{background-size:100% 100%;color:#fff;border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .card{grid-column:span 6;text-decoration:none;display:block}
 .card .ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--line)}
 .card img{object-fit:cover;transition:transform .6s}
-.card:hover img{transform:scale(1.03)}
+.card:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .card .meta{display:flex;justify-content:space-between;gap:12px;padding-top:12px;flex-wrap:wrap}
 .card h3{font-size:22px}
-.tag{font-size:14px;color:var(--mute);border:1px solid var(--line);padding:2px 8px;align-self:center}
-.tag.built{color:var(--acc);border-color:var(--acc)}
+.tag{font-size:14px;color:var(--mute);align-self:start;padding-top:4px}
+.tag.built{color:var(--acc)}
 
 /* practice band */
 .band{background:var(--band);color:#f1f1ef}
@@ -111,20 +123,41 @@ textarea{min-height:120px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sent{font-size:15px;color:var(--acc);margin:0}
 .sent.big{font-size:22px;font-weight:700}
+.sent.big p{margin:0 0 20px}
+.sent.big .btn{font-size:16px}
 .fill{color:var(--acc);font-weight:600}
+
+/* faqs */
+.faqs{margin-top:clamp(64px,9vw,120px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px clamp(16px,2.4vw,28px)}
+.faqs .intro{grid-column:span 5;display:grid;gap:clamp(24px,4vw,48px);align-content:start}
+.faqs h2{font-size:clamp(28px,3.4vw,40px);max-width:14ch}
+.faqart{width:100%;max-width:340px;height:auto}
+.faqs .list{grid-column:7/span 6;border-top:1px solid var(--line)}
+.faqs details{border-bottom:1px solid var(--line)}
+.faqs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:18px;font-weight:600}
+.faqs summary::-webkit-details-marker{display:none}
+.chev{width:22px;height:22px;flex:none;color:var(--mute);transition:transform .25s}
+.faqs details[open] .chev{transform:rotate(180deg)}
+.faqs summary:hover,.faqs summary:hover .chev{color:var(--acc)}
+.faqs details p{margin:0 0 20px;max-width:58ch;color:var(--mute)}
+@media(max-width:860px){.faqs .intro,.faqs .list{grid-column:1/-1}.faqart{max-width:240px}}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
 
 /* footer */
 footer.site{background:var(--band);color:#c9c9c4;padding:clamp(56px,7vw,96px) 0 0;font-size:15px}
 .ftop{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,64px);padding-bottom:clamp(48px,6vw,80px)}
-.fbrand .brand{color:#fff;font-size:22px}
+.fbrand .brand{display:inline-flex;color:#fff;font-size:22px}
 .fbrand .brand span{width:40px;height:40px}
 .fbrand p{margin:18px 0 0;max-width:36ch;color:#a9a9a4;line-height:1.6}
-footer.site h2{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:6px 0 18px}
+footer.site h2{font-size:15px;font-weight:500;color:#8d8d88;margin:6px 0 14px}
 footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 footer.site a{text-decoration:none;display:inline-block;padding:4px 0}
 footer.site a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 footer.site .all{color:#fff;margin-top:6px}
 footer.site address{font-style:normal;display:grid;gap:4px;justify-items:start;line-height:1.5}
+footer.site address a{display:inline-flex;align-items:flex-start;gap:12px}
+.ficon{flex:none;width:18px;height:18px;margin-top:2px;color:#8d8d88;transition:color .2s}
+footer.site address a:hover .ficon{color:#fff}
 footer.site ul,footer.site address{gap:0}
 footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px}
 /* touch screens keep 44px targets; wide screens with a mouse keep the original spacing */
@@ -135,13 +168,13 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 @media(max-width:560px){.ftop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ftop>div:last-child{grid-column:1/-1}}
 .map{font-size:15px;color:var(--acc);text-decoration:none}
 .map:hover{text-decoration:underline}
-footer.site nav{display:flex;gap:4px 20px;flex-wrap:wrap}
-footer.site nav a{padding:12px 0}
 
 /* project page */
 .page{padding-top:28px;padding-bottom:40px}
-.back{display:inline-block;padding:10px 0;text-decoration:none;color:var(--mute)}
-.back:hover{color:var(--acc)}
+.crumbs{display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--mute);min-width:0}
+.crumbs a{color:var(--mute);text-decoration:none;padding:12px 0}
+.crumbs a:hover{color:var(--acc)}
+.crumbs [aria-current]{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ptop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding:20px 0 28px;align-items:end}
 .ptop h1{font-size:clamp(34px,5vw,60px)}
 .ptop dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:0}
@@ -154,10 +187,10 @@ footer.site nav a{padding:12px 0}
 .gal figure.tall img{object-fit:contain}
 .galnav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:12px 0 16px}
 .galnav div{display:flex;gap:8px}
-.galnav button{min-width:44px;min-height:44px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
-.next{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:40px}
-.next a{font-size:clamp(24px,3vw,36px);font-weight:800;text-decoration:none;display:inline-block;padding:9px 0;margin:-9px 0}
-.next a:hover{color:var(--acc)}
+.galnav button{min-width:44px;min-height:44px;border:1px solid var(--line);font:inherit;font-size:18px}
+.more-work{border-top:1px solid var(--line);margin-top:clamp(48px,6vw,80px);padding:clamp(32px,4vw,48px) 0 clamp(40px,5vw,64px)}
+.more-work .hs-track>*{flex-basis:min(31%,440px)}
+@media(max-width:860px){.more-work .hs-track>*{flex-basis:78%}}
 
 /* page headers and new sections */
 .phead{padding:32px 0 28px;max-width:62ch}
@@ -165,13 +198,24 @@ footer.site nav a{padding:12px 0}
 .phead p{color:var(--mute);font-size:17px;margin:0}
 .page>.filters{margin-bottom:28px}
 .filters{margin-bottom:28px}
-.more{font-weight:600;text-decoration:none;padding:12px 0}
+.more{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;padding:12px 0}
 .more:hover{color:var(--acc)}
-.band .btn{margin-top:12px}
+.band .btn{margin-top:12px;--fill:var(--acc);border-color:#fff}
 .cta{text-align:start}
-.cta .wrap{display:grid;gap:16px;justify-items:start}
-.cta h2{max-width:20ch}
-.cta p{margin:0;color:var(--mute);font-size:17px}
+.cta .wrap{align-items:end}
+.cta-l{grid-column:span 6;display:grid;gap:18px;justify-items:start;border-top:1px solid var(--ink);padding-top:clamp(28px,3vw,40px)}
+.cta h2{max-width:14ch}
+.cta-l p{margin:0;color:var(--mute);font-size:17px;max-width:46ch}
+.cta-l .btn{margin-top:8px}
+.cta-r{grid-column:8/span 5;margin:0}
+.cta-r div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.cta-r div:last-child{border-bottom:1px solid var(--line)}
+.cta-r dt{color:var(--mute);font-size:14px;padding-top:2px}
+.cta-r dd{margin:0}
+.cta-r a{color:var(--ink);text-decoration:none}
+.cta-r a:hover{color:var(--acc)}
+@media(max-width:860px){.cta-l,.cta-r{grid-column:1/-1}.cta-r{margin-top:12px}}
+@media(max-width:400px){.cta-r div{grid-template-columns:1fr;gap:2px}}
 .about{align-items:center;padding:24px 0 72px}
 .about .txt{grid-column:span 6}
 .about figure{grid-column:8/span 5;margin:0}
@@ -188,19 +232,19 @@ footer.site nav a{padding:12px 0}
 /* project gallery */
 .ptop dl .wide{grid-column:1/-1}
 .note{margin:0 0 16px}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pgrid.n1{grid-template-columns:minmax(0,1fr)}
+.pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px) 16px;align-items:start}
 .pimg{display:block;position:relative;padding:0;border:0;background:var(--line);cursor:zoom-in;overflow:hidden;text-align:start;font:inherit;color:inherit}
-.pimg img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
-.pimg.lead{grid-column:1/-1}
-.pimg.lead img{aspect-ratio:16/9}
-.pgrid.n1 .pimg.lead img{aspect-ratio:auto;max-height:85vh;object-fit:contain;background:var(--band)}
-.pimg.tall img{object-fit:contain;background:var(--band)}
+.pimg img{display:block;width:100%;height:auto;aspect-ratio:var(--r,3/2);object-fit:cover;transition:transform .5s}
 .pimg:hover img{transform:scale(1.02)}
+/* where each picture sits and how far it drops is set per picture by ProjectGallery */
+.pgrid>.pimg{grid-column:var(--c,1/-1);grid-row:var(--gr,auto);margin-top:calc(var(--o,0) * clamp(20px,4.5vw,72px))}
+.pgrid.solo .pimg img{aspect-ratio:auto;max-height:85vh;object-fit:contain;background:var(--band)}
 .pimg .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
 .pimg:hover .cap,.pimg:focus-visible .cap{opacity:1}
 @media(hover:none){.pimg .cap{opacity:1}}
-@media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}.pimg.lead img{aspect-ratio:3/2}}
+@media(max-width:560px){
+ .pgrid>.pimg{grid-column:1/-1;grid-row:auto;margin-top:0}
+}
 
 /* project story */
 .ptop{align-items:start}
@@ -238,21 +282,23 @@ footer.site nav a{padding:12px 0}
 .jcard{display:flex;flex-direction:column;gap:14px}
 .jcard .ph{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:var(--line)}
 .jcard .ph img{object-fit:cover;transition:transform .6s}
-.jcard:hover .ph img{transform:scale(1.03)}
 .jcard h2,.jcard h3{font-size:22px;line-height:1.2;margin:0}
 .jcard h2 a,.jcard h3 a{text-decoration:none;color:inherit}
 .jcard h2 a:hover,.jcard h3 a:hover{color:var(--acc)}
 .jcard .ex{color:var(--mute);margin:8px 0 0;font-size:16px;line-height:1.5}
 .jcard .more{display:inline-block;margin-top:12px;font-weight:600;font-size:15px;color:var(--ink)}
 .jcard .more:hover{color:var(--acc)}
-.jmeta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.jmeta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px;font-size:14px;color:var(--mute)}
 .jmeta a{color:var(--acc);text-decoration:none;padding:15px 0 8px;margin:-15px 0 -8px}
 .jmeta a:hover{text-decoration:underline}
 .jfeat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:56px;border-bottom:1px solid var(--line);margin-bottom:48px}
 .jfeat h2{font-size:clamp(28px,3.4vw,42px)}
 .jfeat .ex{font-size:18px}
 .jsub{font-size:clamp(24px,2.6vw,32px);margin:0 0 24px}
-.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+.jgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px}
+.jgrid>*{grid-column:span 2}
+.jgrid>.w{grid-column:span 3}
+.jgrid>.w .jcard .ph{aspect-ratio:16/9}
 .jgrid>[hidden]{display:none}
 .jmore{text-align:center;margin-top:48px}
 .jarticle .jhead{max-width:880px;padding:24px 0 36px}
@@ -282,6 +328,7 @@ footer.site nav a{padding:12px 0}
 @media (max-width:860px){
   .jfeat{grid-template-columns:1fr;gap:20px}
   .jgrid{grid-template-columns:1fr;gap:40px}
+  .jgrid>*,.jgrid>.w{grid-column:1/-1}
   .jnav{grid-template-columns:1fr;gap:0}
   .jnav a.r{text-align:left;border-top:1px solid var(--line)}
 }
@@ -306,3 +353,241 @@ footer.site nav a{padding:12px 0}
 
 /* small print: 14px on touch screens, the original 13px on wide screens with a mouse */
 @media(min-width:769px) and (pointer:fine){.small,.hero .cap,.tag,.contact dt,footer.site h2,.fbot,.ptop dt,.about figcaption,.studio figcaption,.jmeta,.jnav .k{font-size:13px}}
+
+/* De-templating, Dec 17: fewer heavy headings, one deliberate interaction, an uneven grid */
+.hero h1{font-weight:800}
+h3,.card h3,.jcard h2,.jcard h3{font-weight:600}
+
+/* home: project index */
+.home-index{padding-top:clamp(48px,7vw,96px)}
+.home-index .head{align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-bottom:clamp(20px,2.4vw,32px)}
+.home-index .count{font-size:.32em;font-weight:500;color:var(--mute);vertical-align:super;margin-left:.15em;letter-spacing:0}
+.home-index .key{margin:0;font-size:14px}
+.home-index .key b{font-weight:600;color:var(--ink)}
+.pindex{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.pindex ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.pindex li{border-bottom:1px solid var(--line)}
+.pindex a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"no nm st" "no ty st";gap:2px 16px;align-items:baseline;padding:14px 0;text-decoration:none}
+.pindex .no{grid-area:no;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:.35em}
+.pindex .nm{grid-area:nm;font-size:clamp(19px,1.8vw,24px);font-weight:600;line-height:1.2}
+.pindex .ty{grid-area:ty;font-size:14px;color:var(--mute)}
+.pindex .st{grid-area:st;align-self:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);padding:2px 7px}
+.pindex .st abbr{text-decoration:none}
+.pindex .th{display:none}
+.pindex a:hover .nm,.pindex a[data-on] .nm{color:var(--acc)}
+.pv{position:sticky;top:88px;aspect-ratio:4/5;background:var(--line);overflow:hidden}
+.pv img{object-fit:cover;opacity:0;transition:opacity .35s}
+.pv img.on{opacity:1}
+@media(max-width:860px){
+ .pindex{grid-template-columns:1fr}
+ .pv{display:none}
+ .pindex a{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"th nm st" "th ty st";align-items:center}
+ .pindex .no{display:none}
+ .pindex .th{display:block;grid-area:th;width:72px;height:54px;overflow:hidden;background:var(--line)}
+ .pindex .th img{width:100%;height:100%;object-fit:cover}
+ .pindex a[data-on] .nm{color:inherit}
+}
+/* home: white sections that follow each other share one gap, not two */
+.home-journal,.home-journal+.cta{padding-top:0}
+/* sideways scrolling row (home journal) */
+.hs{position:relative}
+.hs-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.hs-track::-webkit-scrollbar{display:none}
+.hs-track>*{flex:0 0 min(40%,520px);scroll-snap-align:start}
+.hs-track:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.hs-btn{position:absolute;top:var(--hs-mid,30%);transform:translateY(-50%);width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:50%;box-shadow:0 2px 12px rgba(0,0,0,.18);overflow:hidden}
+.hs-btn svg{width:24px;height:24px}
+.hs-btn.l{left:12px}
+.hs-btn.r{right:12px}
+.hs-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.hs-track>*{flex-basis:78%}.hs-btn{width:44px;height:44px}}
+.reach{padding-top:8px;padding-bottom:clamp(56px,8vw,104px)}
+.reach p{margin:0;padding-top:20px;border-top:1px solid var(--line);font-size:clamp(17px,1.6vw,20px);max-width:60ch}
+
+/* about */
+.about .txt p{max-width:56ch}
+.values h2{grid-column:1/-1;margin-bottom:clamp(24px,3vw,40px);max-width:16ch}
+.values ul{grid-column:1/-1;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.values li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px clamp(16px,2.4vw,28px);padding:clamp(22px,3vw,36px) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.values h3{grid-column:1/span 6;font-size:clamp(21px,2.2vw,28px);line-height:1.2;max-width:22ch}
+.values li p{grid-column:8/span 5;margin:0;font-size:17px;color:var(--mute);max-width:52ch}
+.values .vend{grid-column:8/span 5;margin:28px 0 0;font-size:17px}
+.values .vend a{color:var(--acc)}
+@media(max-width:860px){.values li{grid-template-columns:1fr}.values h3,.values li p,.values .vend{grid-column:1/-1}}
+
+/* about page layout */
+.abt{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(56px,8vw,112px)}
+.ahead .k{margin:0 0 14px;font-size:15px}
+.ahead h1{font-size:clamp(36px,5.4vw,76px);font-weight:700;letter-spacing:-.02em;max-width:18ch;margin:0}
+.apics{margin-top:clamp(40px,6vw,80px);align-items:start}
+.apics figure{margin:0}
+.apics img{width:100%;height:auto;object-fit:cover}
+.apics .a1{grid-column:1/span 7}
+.apics .a1 img{aspect-ratio:5/4}
+.apics .a2{grid-column:9/span 4;margin-top:clamp(48px,10vw,160px)}
+.apics .a2 img{aspect-ratio:4/5}
+.apics figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:34ch}
+.atext{margin-top:clamp(48px,7vw,96px);align-items:start}
+.atext .lead{grid-column:1/span 6;margin:0;font-size:clamp(22px,2.4vw,32px);font-weight:500;line-height:1.3;max-width:24ch}
+.atext>div{grid-column:8/span 5}
+.atext>div p{margin:0 0 16px;font-size:17px;max-width:50ch}
+@media(max-width:860px){.apics .a1,.apics .a2,.atext .lead,.atext>div{grid-column:1/-1}.apics .a2{margin-top:0;width:70%;justify-self:end}}
+
+/* contact page, Dec 17: phone first, then the form beside the studio */
+.contact.page{padding-top:clamp(32px,5vw,64px)}
+.chead{padding-bottom:clamp(40px,6vw,80px);border-bottom:1px solid var(--ink)}
+.chead h1{margin:0 0 12px}
+.chead p{margin:0;color:var(--mute);font-size:17px}
+.bigtel{display:inline-block;margin:clamp(20px,3vw,32px) 0 20px;font-size:clamp(40px,7.4vw,104px);font-weight:800;line-height:1;letter-spacing:-.02em;text-decoration:none;font-variant-numeric:tabular-nums}
+.bigtel:hover{color:var(--acc)}
+.cacts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px}
+.cmail{margin-left:12px;padding:12px 0;font-size:17px;text-underline-offset:4px}
+.cbody{padding-top:clamp(40px,6vw,72px);align-items:start}
+.cform{grid-column:1/span 7}
+.cform h2{font-size:clamp(26px,3vw,36px);margin:0 0 8px}
+.cform>.k{margin:0 0 28px;max-width:52ch}
+.cstudio{grid-column:9/span 4;display:grid;gap:24px}
+.cstudio figure{margin:0}
+.cstudio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.cstudio figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.cstudio dl{margin:0;display:grid;gap:18px}
+.cstudio dt{font-size:14px;color:var(--mute);margin-bottom:4px}
+.cstudio dd{margin:0;font-size:17px;line-height:1.5}
+.cstudio dd a{display:inline-block;padding:6px 0;text-underline-offset:4px}
+.contact .enq{gap:22px}
+.contact .enq label{color:var(--ink);font-size:15px;font-weight:500}
+.contact .enq .opt{color:var(--mute);font-weight:400}
+.contact .enq input:not([type=checkbox]),.contact .enq select,.contact .enq textarea{border:0;border-bottom:1px solid #9d9d98;padding:10px 0;background:transparent;border-radius:0}
+.contact .enq select{padding-right:24px}
+.contact .enq input:focus-visible,.contact .enq select:focus-visible,.contact .enq textarea:focus-visible{outline:0;border-bottom:2px solid var(--acc);margin-bottom:-1px}
+.contact .enq textarea{min-height:96px}
+.contact .enq .consent{font-weight:400;color:var(--mute);font-size:14px}
+.contact .faqs{border-top:1px solid var(--line);padding-top:clamp(48px,7vw,96px)}
+@media(max-width:860px){.cform,.cstudio{grid-column:1/-1}.cstudio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cmail{margin-left:0;flex-basis:100%}}
+@media(max-width:560px){.cstudio{grid-template-columns:1fr}}
+
+/* floating WhatsApp link */
+.wafloat{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.wafloat:hover{background:var(--acc)}
+@media(max-width:560px){.wafloat span{display:none}.wafloat{padding:0;width:52px;justify-content:center}}
+
+/* about: what we do */
+.wwd{background:#f3f2ee}
+.wwd .grid{align-items:start}
+.wwd-l{grid-column:1/span 5;position:sticky;top:96px}
+.wwd-l h2{margin:0 0 16px}
+.wwd-l>p{margin:0;font-size:18px;line-height:1.5;max-width:38ch;color:var(--ink)}
+.wwd-l figure{margin:clamp(28px,4vw,48px) 0 0}
+.wwd-l img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.wwd-l figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.wwd-r{grid-column:7/span 6;list-style:none;margin:0;padding:0}
+.wwd-r li{padding:clamp(28px,3.4vw,44px) 0;border-top:1px solid #cfcdc6}
+.wwd-r li:first-child{border-top:0;padding-top:4px}
+.wwd-r h3{font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+.wwd-r p{margin:0;font-size:17px;color:var(--mute);max-width:46ch}
+@media(max-width:860px){.wwd-l,.wwd-r{grid-column:1/-1}.wwd-l{position:static}.wwd-r{margin-top:24px}.wwd-r li:first-child{border-top:1px solid #cfcdc6;padding-top:28px}}
+
+/* One deliberate entrance, Dec 17: the home hero settles and its headline rises once,
+   and the first image on a project page wipes open as it scrolls into view. Nothing else on the site moves.
+   Visitors who turn motion off in their settings get none of it. */
+@media(prefers-reduced-motion:no-preference){
+ .hero img{animation:oms-settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+ .hero h1{animation:oms-rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+ .hero p{animation:oms-fade .8s .6s ease-out both}
+}
+/* The project-page wipe follows the scroll, so it plays when the image comes into view.
+   It sits on the button, not the img: the button clips its overflow, which would make it the img's scroller.
+   Browsers without scroll-linked animation simply show the image. */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .pimg.first{animation:oms-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}}
+@keyframes oms-settle{from{transform:scale(1.06)}to{transform:none}}
+@keyframes oms-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes oms-fade{from{opacity:0}to{opacity:1}}
+@keyframes oms-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* Apple devices, Dec 17: iPhone notch and home bar, iPad touch, landscape phones.
+   Tested in Chrome emulation at iPhone SE / 15 / 15 Pro Max, iPad mini / Air / Pro 12.9
+   (both orientations) and MacBook 1440 / 1728 widths. */
+/* keep text out from under the notch in landscape (needs viewport-fit=cover in layout.tsx) */
+.wrap{padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right))}
+header.site nav{padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right))}
+@media(min-width:600px){header.site nav,header.site nav.open{padding:0}}
+.fbot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+/* WhatsApp button sits above the iPhone home bar, not on it */
+.wafloat{right:calc(clamp(12px,2vw,24px) + env(safe-area-inset-right));bottom:calc(clamp(12px,2vw,24px) + env(safe-area-inset-bottom))}
+/* the hero image's entrance scale must not push the page sideways */
+.hero{overflow:hidden}
+/* footer: the email address was wider than a third of an iPad screen and made the whole
+   page scroll sideways (iPad mini, iPad Pro portrait). Studio column gets more room. */
+@media(max-width:1180px){
+ .ftop{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
+ .fbrand{grid-column:1/-1}
+}
+@media(max-width:560px){.ftop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ftop>div:last-child{grid-column:1/-1}}
+footer.site address span{overflow-wrap:anywhere}
+/* landscape phones: the 560px minimum made the hero taller than the screen, so the
+   headline sat below the fold. Fit it to the screen and tighten the type. */
+@media(orientation:landscape) and (max-height:500px){
+ .hero{min-height:0;height:100svh}
+ .hero h1{font-size:clamp(28px,4.4vw,40px)}
+ .hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding-bottom:20px}
+ .hero p{font-size:15px}
+ header.site .wrap{height:56px}
+}
+/* touch screens: no hover, so no sticky zoom on tapped images */
+@media(hover:none){.pimg:hover img{transform:none}}
+/* home project index on iPad: the big hover preview does nothing without a mouse (a tap
+   just opens the project), so touch screens get two columns with a picture on every row */
+@media(hover:none) and (min-width:861px){
+ .pindex{grid-template-columns:1fr}
+ .pv{display:none}
+ .pindex ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);border-top:0}
+ .pindex li:nth-child(-n+2){border-top:1px solid var(--ink)}
+ .pindex a{grid-template-columns:112px minmax(0,1fr) auto;grid-template-areas:"th nm st" "th ty st";align-items:center;column-gap:18px}
+ .pindex .no{display:none}
+ .pindex .th{display:block;grid-area:th;width:112px;height:84px;overflow:hidden;background:var(--line)}
+ .pindex .th img{width:100%;height:100%;object-fit:cover}
+ .pindex a[data-on] .nm{color:inherit}
+}
+/* iOS draws its own rounded grey select; match the underlined inputs on the contact page */
+.contact .enq select{-webkit-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23141414' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right 4px center/12px 8px no-repeat;color:var(--ink)}
+@media(orientation:landscape) and (max-height:500px){.wafloat span{display:none}.wafloat{padding:0;width:48px;justify-content:center}}
+
+/* Dec 18 responsive pass */
+/* very wide screens: stop the layout at 1600px so lines and grids don't stretch edge to edge */
+.wrap{max-width:1600px}
+/* headlines wrap into even lines instead of leaving one word on the last line */
+h1,h2,h3{text-wrap:balance}
+/* WhatsApp button: fades out over the home hero and over the footer */
+.wafloat{transition:opacity .25s,transform .25s,background-color .2s}
+.wafloat.away{opacity:0;transform:translateY(8px);pointer-events:none}
+/* phone menu: dim the page under the open panel; a tap on it closes the menu */
+.navshade{position:fixed;inset:0;top:68px;z-index:-1;background:rgba(20,20,20,.45)}
+@media(min-width:600px){.navshade{display:none}}
+@media(orientation:landscape) and (max-height:500px){.navshade{top:56px}}
+/* project page on phones: the cover picture comes straight after the title, and is not
+   repeated at the top of the gallery */
+.pcover{display:none}
+@media(max-width:560px){
+ .pcover{display:block;width:calc(100% + 2 * clamp(12px,2vw,28px));margin:16px calc(-1 * clamp(12px,2vw,28px)) 0;padding:0;border:0;background:var(--line);cursor:zoom-in}
+ .pcover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+ .pgrid>.pimg.first{display:none}
+}
+
+/* Dec 18: black and white only. The accent is now ink, so primary buttons are solid black
+   and links that used to turn blue on hover get an underline instead. */
+.btn.acc{--fg:#fff;background-size:100% 100%}
+@media(hover:hover){.btn.acc:hover{background-color:#fff;background-size:100% 0;color:var(--ink)}}
+/* hover underline: 2px on navigation and arrow links, 1.5px on smaller links */
+header.site nav a:hover,.more:hover,.jcard .more:hover,.crumbs a:hover,.jnav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.cta-r a:hover,footer.site a:hover,.jcard h2 a:hover,.jcard h3 a:hover,.prose a:hover,.jmeta a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.prose a,.jmeta a{text-decoration:underline;text-underline-offset:3px}
+/* Dec 18: no hairline across the top of sections (a template habit). Sections are separated
+   by space alone; rules stay only where they separate rows in a list. */
+.cta-l{border-top:0;padding-top:0}
+.more-work{border-top:0;margin-top:clamp(64px,8vw,112px)}
+.contact .faqs{border-top:0}
+.stext{border-top:0;padding-top:0}
+.story{margin-top:clamp(56px,7vw,96px)}
+.reach p{border-top:0;padding-top:0}
