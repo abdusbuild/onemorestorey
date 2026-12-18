@@ -47,7 +47,8 @@ const write = (file, data) => {
 }
 
 // Small sizes use more of the square so the mark stays legible in a browser tab.
-const fav = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await square(size, 0.94) })))
+// PNGs inside an .ico must be RGBA, so the favicon gets an alpha channel back (fully opaque).
+const fav = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await sharp(await square(size, 0.94)).ensureAlpha(1).png().toBuffer() })))
 write('app/favicon.ico', ico(fav))
 write('app/icon.png', await square(512, 0.8))
 write('app/apple-icon.png', await square(180, 0.8))
