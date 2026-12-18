@@ -1,29 +1,46 @@
 'use client'
 import Link from 'next/link'
-import { useActionState } from 'react'
+import { useActionState, useEffect } from 'react'
 import { sendEnquiry, type EnquiryState } from '@/app/actions'
 
 const initial: EnquiryState = { ok: false, message: '' }
 
+// Drop characters a field should not hold, as they are typed or pasted.
+const only = (bad: RegExp) => (e: React.FormEvent<HTMLInputElement>) => {
+  const el = e.currentTarget
+  const clean = el.value.replace(bad, '')
+  if (clean !== el.value) el.value = clean
+}
+const noDigits = only(/[0-9\u0966-\u096F]/g) // includes Devanagari digits
+const phoneChars = only(/[^0-9+\-\s()]/g)
+
 export default function EnquiryForm() {
   const [state, action, pending] = useActionState(sendEnquiry, initial)
   const v = state.values ?? {}
-  if (state.ok) return <p className="sent big" role="status">{state.message}</p>
+  // Hand the filled-in enquiry over to WhatsApp (the app on phones, WhatsApp Web on computers).
+  useEffect(() => { if (state.wa) window.location.href = state.wa }, [state.wa])
+  if (state.ok) return (
+    <div className="sent big" role="status">
+      <p>{state.message}</p>
+      {state.wa && <a className="btn acc" href={state.wa}>Open WhatsApp</a>}
+    </div>
+  )
   return (
     <form action={action} className="enq" key={state.message}>
       <div className="row2">
-        <label>Name<input name="name" autoComplete="name" required defaultValue={v.name} /></label>
-        <label>Phone<input name="phone" type="tel" autoComplete="tel" required defaultValue={v.phone} /></label>
+        <label>Name<input name="name" autoComplete="name" required maxLength={80} defaultValue={v.name} onInput={noDigits} /></label>
+        <label>Phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} defaultValue={v.phone} onInput={phoneChars} /></label>
       </div>
       <div className="row2">
-        <label>Project type
-          <select name="type" defaultValue={v.type ?? 'New house'}>
-            <option>New house</option><option>Adding a floor</option><option>Interiors</option>
-            <option>Restaurant or hospitality</option><option>Something else</option>
-          </select>
-        </label>
-        <label>City<input name="city" placeholder="Sonipat, Panipat, Delhi..." defaultValue={v.city} /></label>
+        <label><span>Email <span className="opt">(optional)</span></span><input name="email" type="email" inputMode="email" autoComplete="email" maxLength={120} defaultValue={v.email} /></label>
+        <label>City<input name="city" placeholder="Delhi, Gurugram, Rohtak..." defaultValue={v.city} /></label>
       </div>
+      <label>Project type
+        <select name="type" defaultValue={v.type ?? 'New house'}>
+          <option>New house</option><option>Adding a floor</option><option>Interiors</option>
+          <option>Restaurant or hospitality</option><option>Something else</option>
+        </select>
+      </label>
       <label>About the project<textarea name="msg" placeholder="Plot size, number of floors, budget range, timeline" defaultValue={v.msg} /></label>
       <label className="hp" aria-hidden>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
       <label className="consent">
