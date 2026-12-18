@@ -13,7 +13,7 @@ export default function WorkGrid() {
           <button key={t} type="button" aria-pressed={t === cur} onClick={() => setCur(t)}>{t}</button>
         ))}
       </div>
-      <div className="grid works">{shown.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+      <div className="grid works">{shown.map((p) => <ProjectCard key={p.slug} p={p} headingLevel={2} />)}</div>
     </>
   )
 }

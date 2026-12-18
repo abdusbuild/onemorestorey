@@ -27,7 +27,7 @@ export default function JournalIndex({ category }: { category?: { name: string; 
       {list.length > 0 && (
         <section aria-label={featured ? 'More articles' : 'Articles'}>
           {featured && <h2 className="jsub">More from the journal</h2>}
-          <LoadMore>{list.map((a) => <ArticleCard key={a.slug} a={a} />)}</LoadMore>
+          <LoadMore>{list.map((a) => <ArticleCard key={a.slug} a={a} headingLevel={featured ? 3 : 2} />)}</LoadMore>
         </section>
       )}
     </div>
