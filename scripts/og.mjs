@@ -47,16 +47,21 @@ async function branded(src) {
     .negate({ alpha: false })
     .png()
     .toBuffer()
-  const text = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="880" height="${S}">` +
-      `<text x="0" y="62" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="64" letter-spacing="-1.5" fill="#fff">onemorestorey</text>` +
-      `<text x="2" y="104" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#fff" fill-opacity="0.9">Architecture and interiors · Sonipat, Delhi NCR</text></svg>`,
-  )
+  // Text in the site's typeface, Archivo (OFL, scripts/fonts/), rendered by sharp's Pango text input.
+  // dpi 72 makes the point size equal the pixel size.
+  const line = (markup, font, file) =>
+    sharp({ text: { text: markup, font, fontfile: path.join('scripts', 'fonts', file), rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true })
+  const name = await line('<span foreground="#ffffff" letter_spacing="-1536">onemorestorey</span>', 'Archivo Bold 66', 'Archivo-Bold.ttf')
+  const tag = await line('<span foreground="#ffffffe6">Architecture and interiors · Sonipat, Delhi NCR</span>', 'Archivo 28', 'Archivo-Regular.ttf')
   const pad = 60
+  const x = pad + S + 28
+  const top = H - pad - S
   return sharp(base).composite([
     { input: shade },
-    { input: mark, left: pad, top: H - pad - S },
-    { input: text, left: pad + S + 28, top: H - pad - S },
+    { input: mark, left: pad, top },
+    // Name sits in the upper part of the mark's height, the tagline under it, both left-aligned.
+    { input: name.data, left: x, top: top + 2 },
+    { input: tag.data, left: x + 2, top: top + 2 + name.info.height + 4 },
   ])
 }
 
