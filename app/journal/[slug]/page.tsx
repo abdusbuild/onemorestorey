@@ -55,7 +55,9 @@ export default async function ArticlePage({ params }: PageProps<'/journal/[slug]
   return (
     <article className="wrap page jarticle">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <Link className="back" href="/journal">&larr; All articles</Link>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/journal">Journal</Link><span aria-hidden="true">/</span><span aria-current="page">{a.title}</span>
+      </nav>
       <header className="jhead">
         <Meta a={a} />
         <h1>{a.title}</h1>
