@@ -11,8 +11,8 @@ export default function ProjectCard({ p, headingLevel = 3 }: { p: Project; headi
         <Image src={p.images[0].src} alt={p.images[0].alt} fill sizes="(max-width: 860px) 100vw, 66vw" />
       </div>
       <div className="meta">
-        <div><H>{p.name}</H><div className="k">{[p.type, p.city].filter(Boolean).join(', ')}</div></div>
-        {p.status && <span className="tag built">{statusLabel(p)}</span>}
+        <H>{p.name}</H>
+        <span className="k">{[p.type, p.city.split(',')[0], statusLabel(p)].filter(Boolean).join(' · ')}</span>
       </div>
     </Link>
   )

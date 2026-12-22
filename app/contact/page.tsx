@@ -20,9 +20,9 @@ export default function Contact() {
         <p>The quickest way to reach us is a call or a WhatsApp message.</p>
         <a className="bigtel" href={site.phoneHref}>{site.phone}</a>
         <div className="cacts">
-          <a className="btn acc" href={site.phoneHref}>Call</a>
-          <a className="btn" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a className="cmail" href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.phoneHref}>Call</a>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </header>
 

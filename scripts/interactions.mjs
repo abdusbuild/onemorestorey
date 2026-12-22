@@ -53,8 +53,7 @@ for (const vp of [{ name: '375', width: 375, height: 812, mobile: true }, { name
 
   // --- Lightbox
   await page.goto(BASE + '/work/ravi-residence', { waitUntil: 'networkidle' })
-  // Phones show the cover under the title and hide the gallery's first image; desktop the reverse.
-  const opener = vp.mobile ? '.pcover' : '.pimg'
+  const opener = '.sheet-pic'
   const thumb = page.locator(opener).first()
   await thumb.scrollIntoViewIfNeeded()
   await thumb.click()

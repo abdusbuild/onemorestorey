@@ -3,9 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import HScroll from '@/components/HScroll'
 import ProjectCard from '@/components/ProjectCard'
-import ProjectCover from '@/components/ProjectCover'
 import ProjectGallery from '@/components/ProjectGallery'
-import { getProject, projects, statusLabel } from '@/lib/projects'
+import ProjectSheet from '@/components/ProjectSheet'
+import { getProject, projects } from '@/lib/projects'
 import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta, projectDescription, projectShareAlt, projectTitle } from '@/lib/seo'
 
 
@@ -57,28 +57,8 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link href="/work">Work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
       </nav>
-      <div className="ptop">
-        <div>
-          <div className="k">{[p.type, p.city].filter(Boolean).join(' | ')}</div>
-          <h1>{p.name}</h1>
-          <ProjectCover img={p.images[0]} />
-          <p className="desc">{p.summary}</p>
-        </div>
-        <dl>
-          {([
-            ['Location', p.city],
-            ['Status', statusLabel(p)],
-            ['Client', p.facts.client],
-            ['Area', p.facts.area],
-            ['Year', p.facts.year],
-            ['Team', p.facts.team],
-          ] as const)
-            .filter(([, v]) => v)
-            .map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          <div className="wide"><dt>Scope</dt><dd>{p.scope}</dd></div>
-        </dl>
-      </div>
-      <p className="k small note">{p.visual === 'render' ? 'Images are 3D visualisations of the design. ' : ''}Open any image to enlarge and zoom.</p>
+      <ProjectSheet p={p} />
+      <p className="k small note">{p.images.length > 1 ? 'Open any image to enlarge and zoom.' : 'Open the image to enlarge and zoom.'}</p>
       <ProjectGallery images={p.images} sections={p.sections} variant={i} />
       <section className="more-work" aria-labelledby="more-h">
         <div className="head"><h2 id="more-h">More projects</h2><Link className="more" href="/work">View all projects</Link></div>

@@ -7,19 +7,20 @@ const links = [['/work', 'Work'], ['/journal', 'Journal'], ['/about', 'About'], 
 
 export default function Header() {
   const path = usePathname()
-  const home = path === '/'
-  const [scrolled, setScrolled] = useState(false)
   // The menu remembers the page it was opened on, so it closes by itself on any route change.
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === path
   const btn = useRef<HTMLButtonElement>(null)
+  // Studio time, as on the reference sites: "Sonipat 4:12 PM". Filled in after load so the
+  // server and the browser never disagree about the minute.
+  const [time, setTime] = useState('')
   useEffect(() => {
-    if (!home) return
-    const on = () => setScrolled(window.scrollY > window.innerHeight * 0.6)
-    const id = requestAnimationFrame(on)
-    window.addEventListener('scroll', on, { passive: true })
-    return () => { cancelAnimationFrame(id); window.removeEventListener('scroll', on) }
-  }, [home])
+    const f = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })
+    const tick = () => setTime(f.format(new Date()).toUpperCase())
+    const first = setTimeout(tick, 0)
+    const id = setInterval(tick, 15000)
+    return () => { clearTimeout(first); clearInterval(id) }
+  }, [])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpenOn(null); btn.current?.focus() } }
@@ -30,11 +31,11 @@ export default function Header() {
     if (window.matchMedia('(max-width: 599px)').matches) html.style.overflow = 'hidden'
     return () => { window.removeEventListener('keydown', onKey); html.style.overflow = prev }
   }, [open])
-  const solid = !home || scrolled || open
   return (
-    <header className={`site ${solid ? 'solid' : ''} ${home ? 'over' : ''}`}>
+    <header className="site">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="onemorestorey home"><span aria-hidden />onemorestorey</Link>
+        <span className="clock" aria-hidden>{time && <><span>{time}</span> Sonipat, IN</>}</span>
         <button
           ref={btn}
           type="button"

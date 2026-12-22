@@ -37,7 +37,7 @@ const RECIPES: Slot[][][] = [
 // Returns each picture's slot plus the grid row it sits on (rows are explicit so a mirrored
 // row, whose second picture starts left of its first, still stays on one line).
 function layout(n: number, variant: number, section: number): [Slot, number][] {
-  if (n === 1) return [[[1, 12, 'auto', 0], 1]]
+  if (n === 1) return [[[4, 9, 'auto', 0], 1]]
   const v = variant % RECIPES.length
   const mirror = Math.floor(variant / RECIPES.length) % 2 === 1
   const rows = RECIPES[v]
@@ -76,13 +76,13 @@ function Grid({ images, idx, open, variant, section }: { images: Img[]; idx: num
         const m = images[k]
         // A portrait picture in a wide slot would be cropped to a strip: give it a narrower, upright one.
         const [slot, line] = slots[j]
-        const [col, span, ratio, drop] = m.h > m.w && slot[1] >= 9 && idx.length > 1 ? [4, 6, '4/5', 0] : slot
+        const [col, span, ratio, drop] = m.h > m.w && slot[1] >= 9 ? [4, 6, '4/5', 0] : slot
         const style = { '--c': `${col} / span ${span}`, '--gr': line, '--r': ratio, '--o': drop } as React.CSSProperties
         return (
           <button
             key={m.src}
             type="button"
-            className={k === 0 ? 'pimg first' : 'pimg'}
+            className="pimg"
             style={style}
             onClick={() => open(k)}
             aria-label={`Open image ${k + 1} of ${images.length}: ${m.alt}`}
@@ -92,8 +92,6 @@ function Grid({ images, idx, open, variant, section }: { images: Img[]; idx: num
               alt={m.alt}
               width={m.w}
               height={m.h}
-              loading={k === 0 ? 'eager' : undefined}
-              fetchPriority={k === 0 ? 'high' : undefined}
               sizes={span >= 9 ? '100vw' : '(max-width: 560px) 100vw, 60vw'}
             />
             <span className="cap">{m.alt}</span>
@@ -104,32 +102,37 @@ function Grid({ images, idx, open, variant, section }: { images: Img[]; idx: num
   )
 }
 
+// The first picture is already shown large at the top of the page (ProjectSheet), so the grid leaves it
+// out. It stays in the lightbox.
 export default function ProjectGallery({ images, sections, variant = 0 }: { images: Img[]; sections: Project['sections']; variant?: number }) {
   const [index, setIndex] = useState(-1)
   // Mount the lightbox on first open and keep it, so its close animation still plays.
   const [opened, setOpened] = useState(false)
   if (index >= 0 && !opened) setOpened(true)
-  // The phone-only cover picture above the text (ProjectCover) opens this lightbox too.
+  // The large picture at the top of the page (ProjectCover) opens this lightbox too.
   useEffect(() => {
     const on = (e: Event) => setIndex((e as CustomEvent<number>).detail)
     window.addEventListener('oms:open-image', on)
     return () => window.removeEventListener('oms:open-image', on)
   }, [])
-  const all = images.map((_, k) => k)
+  const all = images.map((_, k) => k).slice(1)
   return (
     <>
-      {sections.length === 0 ? (
+      {sections.length === 0 ? all.length > 0 && (
         <Grid images={images} idx={all} open={setIndex} variant={variant} section={0} />
       ) : (
-        sections.map((s, si) => (
+        sections.map((s, si) => {
+          const idx = s.images.map((n) => n - 1).filter((k) => k !== 0)
+          return (
           <section className="story" key={s.title}>
             <div className="stext">
               <h2>{s.title}</h2>
               <p>{s.text}</p>
             </div>
-            <Grid images={images} idx={s.images.map((n) => n - 1)} open={setIndex} variant={variant} section={si} />
+            {idx.length > 0 && <Grid images={images} idx={idx} open={setIndex} variant={variant} section={si} />}
           </section>
-        ))
+          )
+        })
       )}
       {opened && <ProjectLightbox images={images} index={index} setIndex={setIndex} />}
     </>

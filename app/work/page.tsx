@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import WorkGrid from '@/components/WorkGrid'
-import { projects } from '@/lib/projects'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
@@ -15,7 +14,7 @@ export default function Work() {
     <div className="wrap page">
       <header className="phead">
         <h1>Work</h1>
-        <p>{projects.length} projects: houses, interiors, restaurants and our own office. Most are shown as 3D visualisations, and each project page says which images are renders.</p>
+        <p>Houses, interiors, restaurants and our own office. Most are shown as 3D visualisations.</p>
       </header>
       <WorkGrid />
     </div>

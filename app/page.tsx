@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import ProjectReel from '@/components/ProjectReel'
 import HScroll from '@/components/HScroll'
 import ArticleCard from '@/components/journal/ArticleCard'
 import { getArticles } from '@/lib/journal'
-import { services } from '@/lib/services'
+import { getProject } from '@/lib/projects'
+import HomeHero from '@/components/home/HomeHero'
+import ProjectZoom from '@/components/home/ProjectZoom'
+import ServiceIndex from '@/components/home/ServiceIndex'
 import { site } from '@/lib/site'
 import { pageMeta } from '@/lib/seo'
 
@@ -17,47 +19,35 @@ export const metadata: Metadata = pageMeta({
   path: '/',
 })
 
+// The one project whose picture grows to full screen under the opening. Pick one that is not in
+// the scattered pictures (HomeHero) or the project list (ProjectReel), so no picture repeats.
+const ZOOM = 'rohtak-residence'
+
 export default function Home() {
   const articles = getArticles()
+  const z = getProject(ZOOM)
+  const zMeta = z ? [z.city.split(',')[0], z.type, z.visual === 'render' && '3D render'].filter(Boolean).join(' · ') : ''
   return (
     <>
-      <div className="hero">
-        <Image src="/img/projects/rohtak-residence/01.jpg" alt="Two-storey residence in Rohtak with a deep cantilevered roof, stone cladding and planted balconies" fill preload fetchPriority="high" sizes="100vw" />
-        <div className="wrap">
-          <div>
-            <h1>Architecture and interiors across Delhi NCR.</h1>
-          </div>
-          <div>
-            <p>We design new houses, add floors to old ones, and do the interiors, for clients in Delhi, Gurugram, Rohtak and Sonipat. The studio is in Sonipat.</p>
-            <p className="cap">Rohtak Residence, 3D render</p>
-          </div>
-        </div>
-      </div>
+      <HomeHero />
+      {z && <ProjectZoom slug={z.slug} name={z.name} meta={zMeta} src={z.images[0].src} alt={z.images[0].alt} />}
 
       <section id="work" className="home-work">
         <div className="wrap">
-          <h2>Projects</h2>
+          <p className="eyebrow">Projects</p>
+          <h2>Houses, extra floors and the rooms inside them</h2>
           <ProjectReel />
           <Link className="more" href="/work">All projects &rarr;</Link>
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap grid">
-          <div className="intro">
-            <h2>One studio, from the plot to the furniture</h2>
-            <p>The same people draw the facade, the plan and the joinery, and you see every project in 3D before anything is built.</p>
-            <Link className="btn" href="/about">About the studio</Link>
-          </div>
-          <ul>{services.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
-        </div>
-      </section>
+      <ServiceIndex />
 
       {articles.length > 0 && (
         <section className="home-journal">
           <div className="wrap">
             <div className="head"><h2>From the journal</h2><Link className="more" href="/journal">View all articles</Link></div>
-            <HScroll label="Journal articles">{articles.map((a) => <ArticleCard key={a.slug} a={a} />)}</HScroll>
+            <HScroll label="Journal articles">{articles.map((a) => <ArticleCard key={a.slug} a={a} minimal />)}</HScroll>
           </div>
         </section>
       )}

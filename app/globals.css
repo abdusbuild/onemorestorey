@@ -1,10 +1,10 @@
-:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#5d5d5a;--line:#dcdcd8;--band:#141414;--acc:#141414}
+:root{color-scheme:light;--gut:clamp(20px,4vw,64px);--sec:clamp(96px,13vw,200px);--bg:#f4f4f4;--ink:#141414;--mute:#5d5d5a;--line:#dcdcd8;--band:#141414;--acc:#141414}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{margin:0 auto;padding:0 clamp(12px,2vw,28px)}
+.wrap{margin:0 auto;padding:0 var(--gut)}
 h1,h2,h3{font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(32px,4.4vw,52px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -13,8 +13,6 @@ h2{font-size:clamp(32px,4.4vw,52px)}
 
 /* header */
 header.site{position:sticky;top:0;z-index:20;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);transition:background .3s,color .3s}
-header.site.over{position:fixed;inset:0 0 auto}
-header.site.over:not(.solid){background:transparent;color:#fff;border-color:transparent}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .brand{display:flex;flex:none;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:6px 0}
 .brand span{flex:none;width:32px;height:32px;background:currentColor;-webkit-mask:url(/img/mark.png) center/contain no-repeat;mask:url(/img/mark.png) center/contain no-repeat}
@@ -28,7 +26,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .menu[aria-expanded=true] span{background-color:transparent}
 .menu[aria-expanded=true] span::before{transform:translateY(7px) rotate(45deg)}
 .menu[aria-expanded=true] span::after{transform:translateY(-7px) rotate(-45deg)}
-header.site nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:0 clamp(12px,2vw,28px) 8px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+header.site nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:0 var(--gut) 8px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 header.site nav.open{display:flex}
 header.site nav a{display:flex;align-items:center;min-height:52px;text-decoration:none;font-weight:500;border-top:1px solid var(--line)}
 header.site nav a:first-child{border-top:0}
@@ -39,16 +37,7 @@ header.site nav a:first-child{border-top:0}
 }
 header.site nav a:hover{color:var(--acc)}
 header.site nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--acc)}
-header.site.over:not(.solid) nav a:hover{color:#fff;text-decoration:underline}
 
-/* hero */
-.hero{position:relative;height:min(100svh,920px);min-height:560px;color:#fff;display:flex;align-items:flex-end;background:#141414}
-.hero img{object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 55%,rgba(0,0,0,.35))}
-.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(32px,6vw,72px);width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
-.hero h1{font-size:clamp(36px,5.6vw,72px);max-width:15ch}
-.hero p{margin:0;max-width:40ch;color:#e8e8e4}
-.hero .cap{font-size:14px;color:#cfcfca;margin-top:14px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 /* Buttons: white at rest; on hover a colour fills them from the bottom up.
    --fill is the hover colour, --fg the text colour at rest. The fill is a background
@@ -83,16 +72,6 @@ section{padding:clamp(64px,9vw,120px) 0}
 .tag{font-size:14px;color:var(--mute);align-self:start;padding-top:4px}
 .tag.built{color:var(--acc)}
 
-/* practice band */
-.band{background:var(--band);color:#f1f1ef}
-.band .grid{align-items:start}
-.band .intro{grid-column:span 5}
-.band .intro p{color:#c9c9c4;max-width:44ch}
-.band ul{grid-column:7/span 6;list-style:none;margin:0;padding:0}
-.band li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:22px 0;border-top:1px solid #333}
-.band li:last-child{border-bottom:1px solid #333}
-.band li b{font-size:20px}
-.band li span{color:#c9c9c4}
 
 /* studio */
 .studio .grid{align-items:center}
@@ -175,10 +154,6 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 .crumbs a{color:var(--mute);text-decoration:none;padding:12px 0}
 .crumbs a:hover{color:var(--acc)}
 .crumbs [aria-current]{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ptop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding:20px 0 28px;align-items:end}
-.ptop h1{font-size:clamp(34px,5vw,60px)}
-.ptop dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:0}
-.ptop dt{font-size:14px;color:var(--mute)}.ptop dd{margin:0;font-weight:600}
 .desc{max-width:62ch;margin:0 0 28px;font-size:17px}
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
 .gal figure{flex:0 0 min(88%,1100px);scroll-snap-align:start;margin:0;aspect-ratio:4/3;background:var(--line)}
@@ -200,7 +175,6 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 .filters{margin-bottom:28px}
 .more{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;padding:12px 0}
 .more:hover{color:var(--acc)}
-.band .btn{margin-top:12px;--fill:var(--acc);border-color:#fff}
 .cta{text-align:start}
 .cta .wrap{align-items:end}
 .cta-l{grid-column:span 6;display:grid;gap:18px;justify-items:start;border-top:1px solid var(--ink);padding-top:clamp(28px,3vw,40px)}
@@ -230,7 +204,6 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 .contact .enq{grid-column:7/span 6}
 
 /* project gallery */
-.ptop dl .wide{grid-column:1/-1}
 .note{margin:0 0 16px}
 .pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,32px) 16px;align-items:start}
 .pimg{display:block;position:relative;padding:0;border:0;background:var(--line);cursor:zoom-in;overflow:hidden;text-align:start;font:inherit;color:inherit}
@@ -238,7 +211,7 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 .pimg:hover img{transform:scale(1.02)}
 /* where each picture sits and how far it drops is set per picture by ProjectGallery */
 .pgrid>.pimg{grid-column:var(--c,1/-1);grid-row:var(--gr,auto);margin-top:calc(var(--o,0) * clamp(20px,4.5vw,72px))}
-.pgrid.solo .pimg img{aspect-ratio:auto;max-height:85vh;object-fit:contain;background:var(--band)}
+.pgrid.solo .pimg img{aspect-ratio:auto}
 .pimg .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .3s}
 .pimg:hover .cap,.pimg:focus-visible .cap{opacity:1}
 @media(hover:none){.pimg .cap{opacity:1}}
@@ -247,9 +220,6 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 }
 
 /* project story */
-.ptop{align-items:start}
-.ptop .desc{margin:16px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:46ch}
-.ptop h1{margin-top:6px}
 .story{padding:0;margin:56px 0 0}
 .stext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:24px;padding-top:24px;border-top:1px solid var(--line)}
 .stext h2{font-size:clamp(24px,2.6vw,32px)}
@@ -266,13 +236,10 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 .legal th,.legal td{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:start;vertical-align:top}
 
 @media(max-width:860px){
- .hero .wrap{grid-template-columns:1fr}
  .card{grid-column:span 12}
- .band .intro,.band ul,.studio figure,.studio .txt,.contact .l,.contact .enq,.contact .sent.big,.about .txt,.about figure{grid-column:span 12}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ptop{grid-template-columns:1fr}
 }
-@media(max-width:560px){.steps{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.band li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* Journal */
@@ -352,10 +319,9 @@ footer.site li a,footer.site address a,.fbot nav a{padding:11px 0;min-width:44px
 @media(max-width:560px){.works .card:nth-child(n){grid-column:span 12;--h:auto}.works .card .ph{aspect-ratio:4/3}}
 
 /* small print: 14px on touch screens, the original 13px on wide screens with a mouse */
-@media(min-width:769px) and (pointer:fine){.small,.hero .cap,.tag,.contact dt,footer.site h2,.fbot,.ptop dt,.about figcaption,.studio figcaption,.jmeta,.jnav .k{font-size:13px}}
+@media(min-width:769px) and (pointer:fine){.small,.tag,.contact dt,footer.site h2,.fbot,.about figcaption,.studio figcaption,.jmeta,.jnav .k{font-size:13px}}
 
 /* De-templating, Dec 17: fewer heavy headings, one deliberate interaction, an uneven grid */
-.hero h1{font-weight:800}
 h3,.card h2,.card h3,.jcard h2,.jcard h3{font-weight:600}
 
 /* home: white sections that follow each other share one gap, not two */
@@ -412,7 +378,6 @@ h3,.card h2,.card h3,.jcard h2,.jcard h3{font-weight:600}
 .bigtel{display:inline-block;margin:clamp(20px,3vw,32px) 0 20px;font-size:clamp(40px,7.4vw,104px);font-weight:800;line-height:1;letter-spacing:-.02em;text-decoration:none;font-variant-numeric:tabular-nums}
 .bigtel:hover{color:var(--acc)}
 .cacts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px}
-.cmail{margin-left:12px;padding:12px 0;font-size:17px;text-underline-offset:4px}
 .cbody{padding-top:clamp(40px,6vw,72px);align-items:start}
 .cform{grid-column:1/span 7}
 .cform h2{font-size:clamp(26px,3vw,36px);margin:0 0 8px}
@@ -440,7 +405,7 @@ h3,.card h2,.card h3,.jcard h2,.jcard h3{font-weight:600}
 .contact .enq .tel input:focus-visible{border-bottom:0;margin-bottom:0}
 .contact .enq .consent{font-weight:400;color:var(--mute);font-size:14px}
 .contact .faqs{border-top:1px solid var(--line);padding-top:clamp(48px,7vw,96px)}
-@media(max-width:860px){.cform,.cstudio{grid-column:1/-1}.cstudio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cmail{margin-left:0;flex-basis:100%}}
+@media(max-width:860px){.cform,.cstudio{grid-column:1/-1}.cstudio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 @media(max-width:560px){.cstudio{grid-template-columns:1fr}}
 
 /* floating WhatsApp link */
@@ -464,37 +429,24 @@ h3,.card h2,.card h3,.jcard h2,.jcard h3{font-weight:600}
 .wwd-r p{margin:0;font-size:17px;color:var(--mute);max-width:46ch}
 @media(max-width:860px){.wwd-l,.wwd-r{grid-column:1/-1}.wwd-l{position:static}.wwd-r{margin-top:24px}.wwd-r li:first-child{border-top:1px solid #cfcdc6;padding-top:28px}}
 
-/* One deliberate entrance, Dec 17: the home hero settles and its headline rises once,
-   and the first image on a project page wipes open as it scrolls into view. Nothing else on the site moves.
+/* One deliberate entrance, Dec 17: the home hero settles and its headline rises once.
+   (The project-page wipe went on Dec 22: that picture now opens the page.)
    Visitors who turn motion off in their settings get none of it. */
 @media(prefers-reduced-motion:no-preference){
- .hero img{animation:oms-settle 1.6s cubic-bezier(.2,.7,.2,1) both}
- .hero h1{animation:oms-rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
- .hero p{animation:oms-fade .8s .6s ease-out both}
 }
-/* The project-page wipe follows the scroll, so it plays when the image comes into view.
-   It sits on the button, not the img: the button clips its overflow, which would make it the img's scroller.
-   Browsers without scroll-linked animation simply show the image. */
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
- .pimg.first{animation:oms-wipe linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-}}
-@keyframes oms-settle{from{transform:scale(1.06)}to{transform:none}}
 @keyframes oms-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes oms-fade{from{opacity:0}to{opacity:1}}
-@keyframes oms-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 
 /* Apple devices, Dec 17: iPhone notch and home bar, iPad touch, landscape phones.
    Tested in Chrome emulation at iPhone SE / 15 / 15 Pro Max, iPad mini / Air / Pro 12.9
    (both orientations) and MacBook 1440 / 1728 widths. */
 /* keep text out from under the notch in landscape (needs viewport-fit=cover in layout.tsx) */
-.wrap{padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right))}
-header.site nav{padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(12px,2vw,28px),env(safe-area-inset-right))}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+header.site nav{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
 @media(min-width:600px){header.site nav,header.site nav.open{padding:0}}
 .fbot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 /* WhatsApp button sits above the iPhone home bar, not on it */
 .wafloat{right:calc(clamp(12px,2vw,24px) + env(safe-area-inset-right));bottom:calc(clamp(12px,2vw,24px) + env(safe-area-inset-bottom))}
-/* the hero image's entrance scale must not push the page sideways */
-.hero{overflow:hidden}
 /* footer: the email address was wider than a third of an iPad screen and made the whole
    page scroll sideways (iPad mini, iPad Pro portrait). Studio column gets more room. */
 @media(max-width:1180px){
@@ -503,13 +455,8 @@ header.site nav{padding-left:max(clamp(12px,2vw,28px),env(safe-area-inset-left))
 }
 @media(max-width:560px){.ftop{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ftop>div:last-child{grid-column:1/-1}}
 footer.site address span{overflow-wrap:anywhere}
-/* landscape phones: the 560px minimum made the hero taller than the screen, so the
-   headline sat below the fold. Fit it to the screen and tighten the type. */
+/* landscape phones: a shorter header */
 @media(orientation:landscape) and (max-height:500px){
- .hero{min-height:0;height:100svh}
- .hero h1{font-size:clamp(28px,4.4vw,40px)}
- .hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding-bottom:20px}
- .hero p{font-size:15px}
  header.site .wrap{height:56px}
 }
 /* touch screens: no hover, so no sticky zoom on tapped images */
@@ -530,15 +477,6 @@ h1,h2,h3{text-wrap:balance}
 .navshade{position:fixed;inset:0;top:68px;z-index:-1;background:rgba(20,20,20,.45)}
 @media(min-width:600px){.navshade{display:none}}
 @media(orientation:landscape) and (max-height:500px){.navshade{top:56px}}
-/* project page on phones: the cover picture comes straight after the title, and is not
-   repeated at the top of the gallery */
-.pcover{display:none}
-@media(max-width:560px){
- .pcover{display:block;width:calc(100% + 2 * clamp(12px,2vw,28px));margin:16px calc(-1 * clamp(12px,2vw,28px)) 0;padding:0;border:0;background:var(--line);cursor:zoom-in}
- .pcover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
- .pgrid>.pimg.first{display:none}
-}
-
 /* Dec 18: black and white only. The accent is now ink, so primary buttons are solid black
    and links that used to turn blue on hover get an underline instead. */
 .btn.acc{--fg:#fff;background-size:100% 100%}
@@ -604,3 +542,215 @@ header.site nav a:hover,.more:hover,.jcard .more:hover,.crumbs a:hover,.jnav a:h
 .reel-item .ph.rv.in{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
 .reel-item .ph.rv.in img{transform:none;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .reel-row.two .reel-item:last-child .ph.rv.in,.reel-row.two .reel-item:last-child .ph.rv.in img{transition-delay:.12s}
+
+/* Breathing space, Dec 22. After the reference a senior sent (a pinned-scroll architecture site):
+   wider margins, much more air between sections, quieter medium-weight type, a white opening with
+   scattered pictures, one pinned picture that opens to full screen, and services set as large type. */
+section{padding:var(--sec) 0}
+h1,h2{font-weight:500;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4vw,60px);line-height:1.04}
+.eyebrow{margin:0 0 clamp(16px,2vw,24px);font-size:13px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* header: no rule, smaller type, frosted white, and the studio's local time */
+header.site{border-bottom:0;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
+header.site .wrap{height:72px}
+.brand{font-size:15px;font-weight:600;gap:9px}
+.brand span{width:26px;height:26px}
+header.site nav a{font-size:14px;font-weight:500}
+.clock{display:none;margin-left:auto;margin-right:clamp(24px,4vw,64px);font-size:13px;color:var(--mute);white-space:nowrap}
+.clock span{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px}
+@media(min-width:900px){.clock{display:block}}
+header.site nav{background:#fff}
+@media(min-width:600px){header.site nav,header.site nav.open{background:none}}
+.navshade{top:72px}
+
+/* home opening: white, the headline in the middle, small pictures scattered round it */
+.hh{position:relative;height:calc(100svh - 72px);min-height:560px;overflow:hidden}
+.hh-pic{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w) * 1vw);transform:translate3d(0,calc(var(--sy,0) * var(--s) * -1px),0);will-change:transform}
+.hh-pic img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.hh-pic:hover img{transform:scale(1.04)}}
+.hh-mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 var(--gut);pointer-events:none}
+.hh-mid>*{pointer-events:auto}
+.hh h1{font-size:clamp(32px,3.9vw,60px);line-height:1.02;letter-spacing:-.035em;max-width:15ch}
+.hh-mid p{margin:clamp(16px,2vw,24px) 0 0;max-width:34ch;color:var(--mute)}
+@media(max-width:860px){
+ .hh-wide{display:none}
+ .hh-pic{width:calc(var(--w) * 2vw);left:min(var(--x),calc(100% - var(--w) * 2vw - var(--gut)));top:var(--py,var(--y))}
+}
+
+/* pinned story: the picture opens out to full screen, then three statements slide across it */
+.pin{position:relative;padding:0;height:420vh;--iw:56vw}
+.pin-in{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+.pin-ph{position:absolute;inset:0;clip-path:inset(calc((1 - var(--e,1)) * 24%) calc((1 - var(--e,1)) * 28%));background:var(--line)}
+.pin-ph img{object-fit:cover;transform:scale(calc(1.14 - var(--e,1) * .14))}
+.pin-ph::after{content:"";position:absolute;inset:0;background:rgba(12,12,12,.45);opacity:var(--e,1)}
+.pin-text{position:absolute;inset:0;color:#fff;display:flex;flex-direction:column;justify-content:center;opacity:clamp(0,calc((var(--e,1) - .75) * 4),1)}
+.pin-track{list-style:none;margin:0;padding:0 0 0 max(var(--gut),14vw);display:flex;transform:translate3d(calc(var(--w,0) * (var(--n) - 1) * -1 * var(--iw)),0,0)}
+.pin-track li{flex:0 0 var(--iw);opacity:.38;transition:opacity .5s}
+.pin-track li.a{opacity:1}
+.pin-track h2{font-size:clamp(40px,6.2vw,104px);letter-spacing:-.04em;white-space:nowrap;line-height:1}
+.pin-foot{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(24px,6vh,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40ch) minmax(0,1fr);gap:24px;align-items:end;padding-top:18px;border-top:1px solid rgba(255,255,255,.35);font-size:13px}
+.pin-n{font-variant-numeric:tabular-nums}
+.pin-ps{display:grid}
+.pin-ps p{grid-area:1/1;margin:0;font-size:16px;line-height:1.5;opacity:0;transition:opacity .5s}
+.pin-ps p.a{opacity:1}
+.pin-lab{justify-self:end;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:860px){
+ .pin{--iw:86vw;height:380vh}
+ .pin-track{padding-left:var(--gut)}
+ .pin-track h2{font-size:clamp(36px,10vw,64px)}
+ .pin-foot{grid-template-columns:1fr auto}
+ .pin-ps{grid-column:1/-1;grid-row:1}
+}
+/* before JavaScript, or with Reduce Motion: a plain full picture with the statements listed */
+.pin:not(.on){height:auto}
+.pin:not(.on) .pin-in{position:relative;height:auto;min-height:100svh;display:grid}
+.pin:not(.on) .pin-text{position:relative;padding:var(--sec) 0 0}
+.pin:not(.on) .pin-track{flex-direction:column;gap:12px;transform:none}
+.pin:not(.on) .pin-track li{opacity:1}
+.pin:not(.on) .pin-track h2{white-space:normal}
+.pin:not(.on) .pin-foot{position:relative;left:auto;right:auto;bottom:auto;margin:48px var(--gut) var(--gut)}
+.pin:not(.on) .pin-ps{gap:12px}
+.pin:not(.on) .pin-ps p{grid-area:auto;opacity:1}
+.pin:not(.on) .pin-n{display:none}
+
+/* projects: more air round the reel */
+.home-work h2{max-width:24ch;margin-bottom:clamp(48px,6vw,96px)}
+.reel{gap:clamp(72px,10vw,160px)}
+.reel-item .cap{margin-top:16px}
+
+/* services as one run of large type, grey except the one in focus */
+.svc-list{list-style:none;margin:0;padding:0;font-size:clamp(34px,5.4vw,88px);font-weight:500;line-height:1.08;letter-spacing:-.035em;color:#8f8f8a}
+.svc-list li{display:inline}
+.svc-list button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:start;transition:color .35s}
+.svc-list button.a{color:var(--ink)}
+.svc-foot{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-top:clamp(48px,6vw,96px);padding-top:24px;border-top:1px solid var(--line)}
+.svc-foot p{margin:0;max-width:52ch;min-height:3em;font-size:clamp(17px,1.4vw,20px);line-height:1.5}
+
+/* journal and enquiry keep the same generous gap, not doubled */
+.svc+.home-journal{padding-top:0}
+@media(prefers-reduced-motion:reduce){.hh-pic{transform:none}}
+
+/* home journal: cards cut down to the picture, the category and the title */
+.home-journal .head{margin-bottom:clamp(40px,5vw,72px)}
+.jmin{gap:16px}
+.jmin .jmeta{margin:0 0 6px;font-size:13px}
+.jmin :is(h2,h3){font-size:clamp(20px,1.7vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2;max-width:24ch}
+.jmin :is(h2,h3) a:hover{text-decoration:none}
+@media(hover:hover){.jmin:hover .ph img{transform:scale(1.03)}.jmin:hover :is(h2,h3) a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}}
+
+/* Work and Journal pages, minimal (Dec 22): plain-text filters, quiet page heads, short card captions */
+.phead{padding:clamp(48px,7vw,112px) 0 clamp(32px,4vw,56px);max-width:none}
+.phead h1{font-size:clamp(44px,6.4vw,104px);letter-spacing:-.04em;margin:0 0 clamp(14px,1.6vw,22px)}
+.phead p{font-size:16px;max-width:44ch}
+.filters{gap:0 clamp(18px,2.2vw,32px);margin-bottom:clamp(40px,5vw,72px)}
+.filters button,.filters button:hover,.filters button:active,.filters button:focus-visible,.jcats a,.jcats a:hover:not([aria-current]){min-height:44px;padding:0;border:0;background:none;color:#8f8f8a;font:inherit;font-size:15px;font-weight:500;transition:color .3s}
+.filters button[aria-pressed=true],.jcats a[aria-current=page],.filters button:hover,.jcats a:hover:not([aria-current]){color:var(--ink);background:none}
+.filters button[aria-pressed=true],.jcats a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+/* project cards: the name, then type and place on the same line */
+.card .meta{align-items:baseline;padding-top:14px;gap:4px 16px}
+.card :is(h2,h3){font-size:17px;font-weight:500;letter-spacing:-.01em}
+.card .k{font-size:13px}
+.card:hover :is(h2,h3){text-decoration-thickness:1.5px}
+@media(hover:hover){.card:hover .ph img{transform:scale(1.02)}}
+.works{row-gap:clamp(48px,6vw,104px)}
+/* journal index */
+.jfeat{border-bottom:0;padding-bottom:0;margin-bottom:clamp(72px,9vw,144px)}
+.jfeat.jmin :is(h2,h3){font-size:clamp(28px,3vw,44px);max-width:20ch}
+.jfeat .ex{color:var(--mute);font-size:16px;max-width:44ch;margin-top:16px}
+.jsub.eyebrow{margin-bottom:clamp(24px,3vw,40px)}
+.jgrid{gap:clamp(56px,6vw,96px) 28px}
+.jfeat.jmin{gap:clamp(24px,3.4vw,56px)}
+.jgrid>.w .jmin :is(h2,h3){max-width:32ch}
+
+/* About and Contact, minimal (Dec 22): medium-weight type, no tinted band, light rules, text links */
+h3{font-weight:500}
+.abt{padding-top:clamp(48px,7vw,112px)}
+.ahead .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:clamp(16px,2vw,24px)}
+.ahead h1{font-weight:500;font-size:clamp(36px,4.8vw,80px);letter-spacing:-.035em;line-height:1.04;max-width:20ch}
+.apics{margin-top:clamp(56px,8vw,128px)}
+.atext{margin-top:clamp(72px,10vw,160px)}
+.atext .lead{font-weight:400;letter-spacing:-.02em}
+.wwd{background:none}
+.wwd-l>p{color:var(--mute);font-size:17px}
+.wwd-r li{border-top-color:var(--line)}
+.wwd-r h3{font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.02em}
+.wwd-r p{font-size:16px}
+.values ul{border-top:1px solid var(--line)}
+.values h3{font-size:clamp(19px,1.8vw,24px);letter-spacing:-.01em}
+.values li p{font-size:16px}
+.values .vend{font-size:16px;color:var(--mute)}
+.chead{border-bottom:0;padding-bottom:0}
+.contact.page{padding-top:clamp(48px,7vw,112px)}
+.bigtel{font-weight:500;letter-spacing:-.04em;margin:clamp(28px,4vw,56px) 0 clamp(16px,2vw,24px)}
+.cacts{gap:8px clamp(20px,2.6vw,36px)}
+.cacts a{padding:10px 0;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;color:var(--ink)}
+.cacts a:hover{text-decoration-thickness:2px}
+.cbody{padding-top:clamp(96px,12vw,192px)}
+.cform>.k{font-size:15px}
+.faqs summary{font-weight:500;font-size:17px;padding:22px 0}
+.faqs .list{border-top-color:var(--line)}
+.contact .faqs{margin-top:clamp(96px,12vw,192px)}
+
+/* paper: the page sits on rough white watercolour paper (public/img/paper.webp, made by
+   scripts/paper.py). It is on the page only, never over a picture, and scrolls with the
+   content because fixed backgrounds stutter on iPhone and iPad. --bg is the paper's average
+   white, so flat areas match it and nothing flashes while the file loads. */
+body,.pin-in,header.site,header.site nav{background:var(--bg) url(/img/paper.webp) 0 0/640px 560px}
+/* the header is a strip of the same sheet, so at the top of the page there is no edge to see */
+header.site{-webkit-backdrop-filter:none;backdrop-filter:none}
+header.site nav{background-position:0 -72px}
+@media(min-width:600px){header.site nav,header.site nav.open{background:none}}
+.btn,.filters button,.galnav button,.hs-btn{background-color:transparent}
+@media(hover:hover){.btn.acc:hover{background-color:transparent}}
+.svc-list{color:#868681}
+
+/* project page opening (Dec 22): the name, one large picture and a narrow column of facts level with
+   its foot. --w keeps the name and the whole picture on one screen without cropping (on short windows
+   it stops shrinking at 52%). The picture sits on the right margin and the name on its left edge. */
+.sheet{--w:min(74%,calc((100svh - 300px) * var(--ar)));display:grid;grid-template-columns:minmax(0,1fr) max(52%,var(--w));column-gap:clamp(24px,3vw,48px);padding-top:clamp(20px,3vw,48px)}
+/* square and upright pictures: narrower, and starting on the same line as the text column below */
+.sheet.tall{--w:max(240px,min(100%,calc((100svh - 300px) * var(--ar))));grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:32px}
+.sheet.tall .sheet-pic{width:var(--w)}
+.sheet h1{grid-column:2;font-size:clamp(28px,2.6vw,42px);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0 0 clamp(24px,3vw,44px)}
+.sheet-pic{grid-column:2;grid-row:2;display:block;width:100%;padding:0;border:0;background:var(--line);cursor:zoom-in}
+.sheet-pic img{display:block;width:100%;height:auto}
+.sheet dl{grid-column:1;grid-row:2;align-self:end;margin:0;display:grid;gap:14px;font-size:14px;line-height:1.4}
+.sheet dt{font-size:13px;color:var(--mute)}
+.sheet dd{margin:0}
+.sheet-text{margin:clamp(56px,7vw,112px) 0 clamp(24px,3vw,40px);padding-left:calc((100% - 32px) / 2.6 + 32px);display:grid;gap:20px}
+.sheet-text p{margin:0;max-width:46ch;font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+.sheet-text .k{font-size:14px;max-width:60ch}
+@media(max-width:600px),(max-width:860px) and (orientation:portrait){
+ .sheet,.sheet.tall{display:block;padding-top:16px}
+ .sheet.tall .sheet-pic{width:100%}
+ .sheet h1{margin-bottom:20px}
+ .sheet dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px}
+ .sheet-text{padding-left:0;margin-top:56px}
+}
+@media(max-width:560px){.sheet-pic,.sheet.tall .sheet-pic{width:calc(100% + 2 * var(--gut));margin:0 calc(-1 * var(--gut))}}
+
+/* home: one project picture grows from the middle of the page to full screen (ProjectZoom.tsx).
+   --e and --t come from the scroll position; both default to 1, the finished state. The picture is
+   laid out at full size and scaled down, so it stays sharp and the browser only has to transform it. Heights use lvh so no white strip
+   shows under the picture when iPhone Safari hides its toolbar; the text sits above that toolbar. */
+.zoom{padding:0;height:calc(180lvh - 72px)}
+.zoom-in{position:sticky;top:72px;height:calc(100lvh - 72px);overflow:hidden}
+.zoom-ph{--s0:.4;position:absolute;inset:0;overflow:hidden;background:var(--line);transform:scale(calc(var(--s0) + (1 - var(--s0)) * var(--e,1)));will-change:transform}
+.zoom-ph img{object-fit:cover;object-position:50% 15%}
+.zoom-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.6) 24%,rgba(0,0,0,0) 56%);opacity:var(--t,1)}
+.zoom-text{position:absolute;left:max(var(--gut),50% - 800px + var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right));bottom:calc(clamp(32px,6vh,64px) + 100lvh - 100svh);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(20px,2vw,28px);color:#fff;opacity:var(--t,1)}
+.zoom-text h2{font-size:clamp(36px,5vw,76px)}
+.zoom-text p{margin:12px 0 0;font-size:16px}
+.zoom-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid #fff;color:#fff;text-decoration:none;font-weight:600;transition:background-color .3s,color .3s}
+.zoom-btn:focus-visible{outline-color:#fff}
+@media(hover:hover){.zoom-btn:hover{background:#fff;color:var(--ink)}}
+.zoom:focus-within .zoom-text,.zoom:focus-within .zoom-ph::after{opacity:1}
+@media(max-width:860px){.zoom-ph{--s0:.56}}
+@media(orientation:landscape) and (max-height:500px){
+ .zoom-ph::after{background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.6) 50%,rgba(0,0,0,0))}
+ .zoom-text{gap:14px;bottom:calc(20px + 100lvh - 100svh)}
+ .zoom-text h2{font-size:30px}
+ .zoom-text p{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.zoom{height:auto}.zoom-in{position:relative;top:0}}

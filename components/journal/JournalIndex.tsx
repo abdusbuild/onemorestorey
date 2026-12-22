@@ -6,14 +6,14 @@ import { getArticles, getByCategory, getCategories, getFeatured } from '@/lib/jo
 export default function JournalIndex({ category }: { category?: { name: string; slug: string } }) {
   const cats = getCategories()
   const featured = category ? undefined : getFeatured()
-  const list = (category ? getByCategory(category.slug) : getArticles()).filter((a) => a !== featured)
+  const list = (category ? getByCategory(category.slug) : getArticles()).filter((a) => a.slug !== featured?.slug)
   return (
     <div className="wrap page journal">
       <header className="phead">
-        <h1>{category ? category.name : 'The Journal'}</h1>
+        <h1>{category ? category.name : 'Journal'}</h1>
         <p>{category
           ? <>Articles filed under {category.name.toLowerCase()}. <Link href="/journal">See all articles</Link>.</>
-          : 'What we have written about our projects, and about building houses in and around Delhi.'}</p>
+          : 'Notes on our projects, and on building houses in and around Delhi.'}</p>
       </header>
       {cats.length > 1 && (
         <nav className="filters jcats" aria-label="Journal categories">
@@ -23,11 +23,11 @@ export default function JournalIndex({ category }: { category?: { name: string; 
           ))}
         </nav>
       )}
-      {featured && <ArticleCard a={featured} big headingLevel={2} />}
+      {featured && <ArticleCard a={featured} big minimal headingLevel={2} />}
       {list.length > 0 && (
         <section aria-label={featured ? 'More articles' : 'Articles'}>
-          {featured && <h2 className="jsub">More from the journal</h2>}
-          <LoadMore>{list.map((a) => <ArticleCard key={a.slug} a={a} headingLevel={featured ? 3 : 2} />)}</LoadMore>
+          {featured && <h2 className="eyebrow jsub">More from the journal</h2>}
+          <LoadMore>{list.map((a) => <ArticleCard key={a.slug} a={a} minimal headingLevel={featured ? 3 : 2} />)}</LoadMore>
         </section>
       )}
     </div>

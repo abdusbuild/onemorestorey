@@ -14,8 +14,8 @@ const check = (vp, name, ok, detail = '') => {
 
 const browser = await chromium.launch()
 for (const vp of [
-  { name: 'desktop 1280', width: 1280, height: 800, mobile: false, opener: '.pimg' },
-  { name: 'phone 375', width: 375, height: 812, mobile: true, opener: '.pcover' },
+  { name: 'desktop 1280', width: 1280, height: 800, mobile: false, opener: '.sheet-pic' },
+  { name: 'phone 375', width: 375, height: 812, mobile: true, opener: '.sheet-pic' },
 ]) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.mobile, hasTouch: vp.mobile })
   const page = await ctx.newPage()
