@@ -8,6 +8,11 @@ import { getArticle, getArticles, getNeighbours, getRelated } from '@/lib/journa
 import { site } from '@/lib/site'
 import { abs, articleShareAlt, breadcrumbs, clip, ids, ldJson, ogImage, pageMeta } from '@/lib/seo'
 
+// These pages read the slug from the URL and call notFound() for an unknown one. Wrapping that in
+// <Suspense> (what the dev insight suggests) would stream a 200 "soft 404" instead of a real 404,
+// so the page is allowed to block instead. Every real slug is prerendered by generateStaticParams.
+export const instant = false
+
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }))
 }

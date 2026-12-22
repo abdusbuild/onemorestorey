@@ -4,6 +4,11 @@ import JournalIndex from '@/components/journal/JournalIndex'
 import { getCategories, isIndexedCategory } from '@/lib/journal'
 import { breadcrumbs, ldJson, pageMeta } from '@/lib/seo'
 
+// These pages read the slug from the URL and call notFound() for an unknown one. Wrapping that in
+// <Suspense> (what the dev insight suggests) would stream a 200 "soft 404" instead of a real 404,
+// so the page is allowed to block instead. Every real slug is prerendered by generateStaticParams.
+export const instant = false
+
 export function generateStaticParams() {
   return getCategories().map((c) => ({ category: c.slug }))
 }
