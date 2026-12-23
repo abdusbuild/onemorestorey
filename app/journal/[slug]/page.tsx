@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ArticleCard, { Meta } from '@/components/journal/ArticleCard'
 import Mdx from '@/components/journal/Mdx'
+import ShareButton from '@/components/ShareButton'
 import { getArticle, getArticles, getNeighbours, getRelated } from '@/lib/journal'
 import { site } from '@/lib/site'
 import { abs, articleShareAlt, breadcrumbs, clip, ids, ldJson, ogImage, pageMeta } from '@/lib/seo'
@@ -57,9 +58,12 @@ export default async function ArticlePage({ params }: PageProps<'/journal/[slug]
   return (
     <article className="wrap page jarticle">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([jsonLd, crumbs])} />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/journal">Journal</Link><span aria-hidden="true">/</span><span aria-current="page">{a.title}</span>
-      </nav>
+      <div className="crumbbar">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/journal">Journal</Link><span aria-hidden="true">/</span><span aria-current="page">{a.title}</span>
+        </nav>
+        <ShareButton path={`/journal/${a.slug}`} title={a.title} />
+      </div>
       <header className="jhead">
         <Meta a={a} />
         <h1>{a.title}</h1>

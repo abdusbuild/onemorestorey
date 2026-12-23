@@ -5,6 +5,7 @@ import HScroll from '@/components/HScroll'
 import ProjectCard from '@/components/ProjectCard'
 import ProjectGallery from '@/components/ProjectGallery'
 import ProjectSheet from '@/components/ProjectSheet'
+import ShareButton from '@/components/ShareButton'
 import { getProject, projects } from '@/lib/projects'
 import { abs, breadcrumbs, ids, ldJson, ogImage, pageMeta, projectDescription, projectShareAlt, projectTitle } from '@/lib/seo'
 
@@ -59,9 +60,12 @@ export default async function ProjectPage({ params }: PageProps<'/work/[slug]'>)
   return (
     <div className="wrap page">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([work, crumbs])} />
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link href="/work">Work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
-      </nav>
+      <div className="crumbbar">
+        <nav className="crumbs" aria-label="Breadcrumb">
+          <Link href="/work">Work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.name}</span>
+        </nav>
+        <ShareButton path={`/work/${p.slug}`} title={p.name} />
+      </div>
       <ProjectSheet p={p} />
       <p className="k small note">{p.images.length > 1 ? 'Open any image to enlarge and zoom.' : 'Open the image to enlarge and zoom.'}</p>
       <ProjectGallery images={p.images} sections={p.sections} variant={i} />
